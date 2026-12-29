@@ -14,6 +14,7 @@ import type {
   ContactNote,
   Deal,
   DealNote,
+  KnowledgeBaseFile,
   Sale,
   SalesFormData,
   SearchResourceName,
@@ -24,6 +25,10 @@ import type {
 } from "../../types";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { defaultNoteStatuses } from "../../root/defaultConfiguration";
+import {
+  getFileCategory,
+  getStoredMimeType,
+} from "../../knowledgeBase/fileTypes";
 import { getActivityLog } from "../commons/activity";
 import { getCompanyAvatar } from "../commons/getCompanyAvatar";
 import { getContactAvatar } from "../commons/getContactAvatar";
@@ -365,6 +370,28 @@ export const createDataProvider = ({
     mergeContacts: async (sourceId: Identifier, targetId: Identifier) => {
       return mergeContacts(sourceId, targetId, baseDataProvider);
     },
+    uploadKnowledgeBaseFile: async (file: File): Promise<KnowledgeBaseFile> => {
+      const mimeType = getStoredMimeType(file.type);
+      const { data } = await baseDataProvider.create<KnowledgeBaseFile>(
+        "knowledge_base_files",
+        {
+          data: {
+            created_at: new Date().toISOString(),
+            name: file.name,
+            category: getFileCategory(file),
+            mime_type: mimeType,
+            size: file.size,
+            path: URL.createObjectURL(new Blob([file], { type: mimeType })),
+            sales_id: (await getIdentity())?.id,
+          },
+        },
+      );
+      return data;
+    },
+    getKnowledgeBaseFileUrls: async ({ path }: KnowledgeBaseFile) => ({
+      view: path,
+      download: path,
+    }),
     getConfiguration: async (): Promise<ConfigurationContextValue> => {
       const { data } = await baseDataProvider.getOne("configuration", {
         id: 1,

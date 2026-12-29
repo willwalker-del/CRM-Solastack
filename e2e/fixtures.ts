@@ -18,6 +18,7 @@ const TABLES = [
   "tags",
   "favicons_excluded_domains",
   "configuration",
+  "knowledge_base_files",
   "sales",
 ];
 

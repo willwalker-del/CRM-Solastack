@@ -359,6 +359,56 @@ export const frenchCrmMessages = {
       regarding_contact: "(Concernant : %{name})",
       updated: "Tâche mise à jour",
     },
+    knowledge_base_files: {
+      name: "Base de connaissances",
+      fields: {
+        name: "Nom",
+        category: "Type de fichier",
+        size: "Taille",
+        sales_id: "Ajouté par",
+        created_at: "Ajouté",
+      },
+      categories: {
+        video: "Vidéos",
+        image: "Images",
+        pdf: "PDF",
+        spreadsheet: "Feuilles de calcul",
+        presentation: "Présentations",
+        document: "Documents",
+        audio: "Audio",
+        other: "Autres",
+      },
+      action: {
+        upload: "Importer des fichiers",
+        open: "Ouvrir dans un nouvel onglet",
+        download: "Télécharger",
+        delete: "Supprimer %{name}",
+      },
+      upload: {
+        progress: "Import de %{current} sur %{total}...",
+        drop: "Déposez des fichiers pour les partager avec tout le monde",
+        success:
+          "%{smart_count} fichier importé |||| %{smart_count} fichiers importés",
+        error: "%{name} n'a pas pu être importé. Veuillez réessayer.",
+        too_large: "%{name} est trop volumineux pour être importé.",
+      },
+      preview: {
+        error: "Ce fichier n'a pas pu être ouvert.",
+        none: "Ce type de fichier ne peut pas être prévisualisé. Téléchargez-le pour l'ouvrir.",
+      },
+      delete: {
+        title: "Supprimer %{name} ?",
+        content:
+          "Il sera supprimé pour tout le monde. Cette action est irréversible.",
+        success: "Fichier supprimé",
+        error: "Le fichier n'a pas pu être supprimé",
+      },
+      empty: {
+        title: "Aucun fichier pour le moment",
+        description:
+          "Importez des vidéos, des PDF, des feuilles de calcul ou tout autre fichier pour les partager avec tout le monde. Vous pouvez aussi déposer des fichiers ici.",
+      },
+    },
     tags: {
       name: "Étiquette |||| Étiquettes",
       action: {

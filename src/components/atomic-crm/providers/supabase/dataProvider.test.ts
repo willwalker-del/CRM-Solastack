@@ -4,6 +4,7 @@ import { getDataProvider } from "./dataProvider";
 
 const rpc = vi.fn();
 const upload = vi.fn();
+const remove = vi.fn();
 
 vi.mock("./supabase", () => ({
   getSupabaseClient: () => ({
@@ -12,6 +13,7 @@ vi.mock("./supabase", () => ({
     storage: {
       from: () => ({
         upload,
+        remove,
         getPublicUrl: (path: string) => ({
           data: { publicUrl: `http://localhost:54321/storage/${path}` },
         }),
@@ -111,5 +113,55 @@ describe("contact avatar", () => {
 
     expect(upload).not.toHaveBeenCalled();
     expect(savedContact().avatar).toEqual(avatar);
+  });
+});
+
+describe("knowledge base upload", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    upload.mockReset().mockResolvedValue({ error: null });
+    remove.mockReset().mockResolvedValue({ error: null });
+    fetchMock.mockReset();
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    return () => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    };
+  });
+
+  it("never serves an HTML file as HTML", async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify([{ id: 1 }]), {
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    await getDataProvider().uploadKnowledgeBaseFile(
+      new File(["<script>"], "page.html", { type: "text/html" }),
+    );
+    const [path, blob] = upload.mock.calls[0];
+    expect(path).toMatch(/\.html$/);
+    expect(blob.type).toBe("application/octet-stream");
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
+      name: "page.html",
+      path,
+      size: 8,
+    });
+  });
+
+  it("reports the status of a file over the storage limit", async () => {
+    upload.mockResolvedValue({ error: { status: 400, statusCode: "413" } });
+    await expect(
+      getDataProvider().uploadKnowledgeBaseFile(new File(["a"], "a.mp4")),
+    ).rejects.toMatchObject({ status: 413 });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("removes the stored file when it cannot be listed", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 403 }));
+    await expect(
+      getDataProvider().uploadKnowledgeBaseFile(new File(["a"], "a.mp4")),
+    ).rejects.toThrow();
+    expect(remove).toHaveBeenCalledWith([upload.mock.calls[0][0]]);
   });
 });

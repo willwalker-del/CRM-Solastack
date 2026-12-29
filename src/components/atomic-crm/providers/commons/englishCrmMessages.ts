@@ -354,6 +354,55 @@ export const englishCrmMessages = {
       regarding_contact: "(Re: %{name})",
       updated: "Task updated",
     },
+    knowledge_base_files: {
+      name: "Knowledge Base",
+      fields: {
+        name: "Name",
+        category: "File type",
+        size: "Size",
+        sales_id: "Uploaded by",
+        created_at: "Added",
+      },
+      categories: {
+        video: "Videos",
+        image: "Images",
+        pdf: "PDFs",
+        spreadsheet: "Spreadsheets",
+        presentation: "Presentations",
+        document: "Documents",
+        audio: "Audio",
+        other: "Other",
+      },
+      action: {
+        upload: "Upload files",
+        open: "Open in new tab",
+        download: "Download",
+        delete: "Delete %{name}",
+      },
+      upload: {
+        progress: "Uploading %{current} of %{total}...",
+        drop: "Drop files to share them with everyone",
+        success:
+          "%{smart_count} file uploaded |||| %{smart_count} files uploaded",
+        error: "%{name} could not be uploaded. Please try again.",
+        too_large: "%{name} is too large to upload.",
+      },
+      preview: {
+        error: "This file could not be opened.",
+        none: "This type of file can't be previewed. Download it to open it.",
+      },
+      delete: {
+        title: "Delete %{name}?",
+        content: "It will be deleted for everyone. This can't be undone.",
+        success: "File deleted",
+        error: "The file could not be deleted",
+      },
+      empty: {
+        title: "No files yet",
+        description:
+          "Upload videos, PDFs, spreadsheets or any other file to share them with everyone. You can also drop files here.",
+      },
+    },
     tags: {
       name: "Tag |||| Tags",
       action: {

@@ -1,6 +1,7 @@
 import type { Identifier, RaRecord } from "ra-core";
 import type { ComponentType } from "react";
 
+import type { FileCategory } from "./knowledgeBase/fileTypes";
 import type {
   COMPANY_CREATED,
   CONTACT_CREATED,
@@ -214,6 +215,18 @@ export interface RAFile {
 }
 
 export type AttachmentNote = RAFile;
+
+export type KnowledgeBaseFile = {
+  created_at: string;
+  name: string;
+  category: FileCategory;
+  /** The type the file is served with, not always its real one */
+  mime_type: string;
+  size: number;
+  /** Where the file is in the knowledge base bucket */
+  path: string;
+  sales_id?: Identifier | null;
+} & Pick<RaRecord, "id">;
 
 export interface LabeledValue {
   value: string;

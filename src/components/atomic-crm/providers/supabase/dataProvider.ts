@@ -11,6 +11,7 @@ import type {
   ContactNote,
   Deal,
   DealNote,
+  KnowledgeBaseFile,
   RAFile,
   Sale,
   SalesFormData,
@@ -21,6 +22,12 @@ import type {
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { ATTACHMENTS_BUCKET, getSafeContentType } from "../commons/attachments";
 import { config } from "../../root/config";
+import {
+  getFileCategory,
+  getFileExtension,
+  getStoredMimeType,
+  KNOWLEDGE_BASE_BUCKET,
+} from "../../knowledgeBase/fileTypes";
 import { getIsInitialized } from "./authProvider";
 import { searchDealCategories } from "./searchDealCategories";
 import { getSupabaseClient } from "./supabase";
@@ -298,6 +305,73 @@ const getDataProviderWithCustomMethods = () => {
 
       return data;
     },
+    async uploadKnowledgeBaseFile(file: File): Promise<KnowledgeBaseFile> {
+      const bucket = getSupabaseClient().storage.from(KNOWLEDGE_BASE_BUCKET);
+      const extension = getFileExtension(file.name);
+      const path = `${crypto.randomUUID()}${extension && `.${extension}`}`;
+      const mimeType = getStoredMimeType(file.type);
+
+      // supabase-js uploads a File with its own type and ignores the
+      // contentType option, so wrap it in a Blob of the safe type.
+      const { error } = await bucket.upload(
+        path,
+        new Blob([file], { type: mimeType }),
+      );
+      if (error) {
+        console.error("uploadKnowledgeBaseFile.error", error);
+        // The storage API may answer 400 with the real status in statusCode
+        const { status, statusCode } = error as {
+          status?: number;
+          statusCode?: string;
+        };
+        throw new HttpError(
+          "Failed to upload the file",
+          Number(statusCode) || status || 500,
+          error,
+        );
+      }
+
+      try {
+        const { data } = await baseDataProvider.create<KnowledgeBaseFile>(
+          "knowledge_base_files",
+          {
+            data: {
+              name: file.name,
+              category: getFileCategory(file),
+              mime_type: mimeType,
+              size: file.size,
+              path,
+            },
+          },
+        );
+        return data;
+      } catch (error) {
+        // Don't leave a file that no one can see in the storage
+        await bucket.remove([path]);
+        throw error;
+      }
+    },
+    async getKnowledgeBaseFileUrls(
+      file: KnowledgeBaseFile,
+    ): Promise<{ view: string; download: string }> {
+      const bucket = getSupabaseClient().storage.from(KNOWLEDGE_BASE_BUCKET);
+      const expiresIn = 60 * 60 * 4; // long enough to watch a video
+      const [view, download] = await Promise.all([
+        bucket.createSignedUrl(file.path, expiresIn),
+        bucket.createSignedUrl(file.path, expiresIn, { download: file.name }),
+      ]);
+      if (view.error || download.error) {
+        console.error(
+          "getKnowledgeBaseFileUrls.error",
+          view.error ?? download.error,
+        );
+        throw new Error("Failed to open the file");
+      }
+      return {
+        view: view.data.signedUrl,
+        download: download.data.signedUrl,
+      };
+    },
     async getConfiguration(): Promise<ConfigurationContextValue> {
       const { data } = await baseDataProvider.getOne("configuration", {
         id: 1,
@@ -331,6 +405,20 @@ const processConfigLogo = async (logo: any): Promise<string> => {
 };
 
 const lifeCycleCallbacks: ResourceCallbacks[] = [
+  {
+    resource: "knowledge_base_files",
+    beforeGetList: async (params) => applyFullTextSearch(["name"])(params),
+    afterDelete: async (result) => {
+      const { error } = await getSupabaseClient()
+        .storage.from(KNOWLEDGE_BASE_BUCKET)
+        .remove([result.data.path]);
+      if (error) {
+        // The file is already gone for the users: only its storage is wasted
+        console.error("deleteKnowledgeBaseFile.error", error);
+      }
+      return result;
+    },
+  },
   {
     resource: "configuration",
     beforeUpdate: async (params) => {

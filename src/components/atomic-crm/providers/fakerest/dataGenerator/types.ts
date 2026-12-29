@@ -4,6 +4,7 @@ import type {
   ContactNote,
   Deal,
   DealNote,
+  KnowledgeBaseFile,
   Sale,
   Tag,
   Task,
@@ -16,6 +17,7 @@ export interface Db {
   contact_notes: ContactNote[];
   deals: Deal[];
   deal_notes: DealNote[];
+  knowledge_base_files: KnowledgeBaseFile[];
   sales: Sale[];
   tags: Tag[];
   tasks: Task[];

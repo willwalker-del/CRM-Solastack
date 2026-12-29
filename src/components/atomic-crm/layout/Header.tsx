@@ -25,6 +25,8 @@ const Header = () => {
     currentPath = "/companies";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
+  } else if (matchPath("/knowledge_base_files/*", location.pathname)) {
+    currentPath = "/knowledge_base_files";
   } else {
     currentPath = false;
   }
@@ -79,6 +81,11 @@ const Header = () => {
                     to="/deals"
                     isActive={currentPath === "/deals"}
                   />
+                  <NavigationTab
+                    label={translate("resources.knowledge_base_files.name")}
+                    to="/knowledge_base_files"
+                    isActive={currentPath === "/knowledge_base_files"}
+                  />
                 </nav>
               </div>
               <div className="flex items-center">
@@ -116,7 +123,7 @@ const NavigationTab = ({
 }) => (
   <Link
     to={to}
-    className={`px-6 py-3 text-sm font-medium transition-colors border-b-2 ${
+    className={`px-2 lg:px-4 xl:px-6 py-3 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
       isActive
         ? "text-secondary-foreground border-secondary-foreground"
         : "text-secondary-foreground/70 border-transparent hover:text-secondary-foreground/80"

@@ -140,6 +140,9 @@ grant all on table public.configuration to service_role;
 grant all on table public.favicons_excluded_domains to authenticated;
 grant all on table public.favicons_excluded_domains to service_role;
 
+grant all on table public.knowledge_base_files to authenticated;
+grant all on table public.knowledge_base_files to service_role;
+
 revoke all on table public.user_invitations from anon, authenticated;
 grant all on table public.user_invitations to service_role;
 
@@ -175,6 +178,9 @@ grant all on sequence public.deals_id_seq to service_role;
 
 grant all on sequence public.favicons_excluded_domains_id_seq to authenticated;
 grant all on sequence public.favicons_excluded_domains_id_seq to service_role;
+
+grant all on sequence public.knowledge_base_files_id_seq to authenticated;
+grant all on sequence public.knowledge_base_files_id_seq to service_role;
 
 grant all on sequence public.sales_id_seq to authenticated;
 grant all on sequence public.sales_id_seq to service_role;
