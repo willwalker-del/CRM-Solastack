@@ -316,6 +316,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/providers/fakerest/dataGenerator/knowledgeBaseFiles.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/providers/fakerest/dataGenerator/index.ts",
           "type": "registry:component"
         },
@@ -600,11 +604,43 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/knowledgeBase/useUploadFiles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/knowledgeBase/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/knowledgeBase/fileTypes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/knowledgeBase/KnowledgeBaseList.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/knowledgeBase/FilePreviewDialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/knowledgeBase/DeleteFileButton.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/filters/FilterCategory.tsx",
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/deals/useVisibleStages.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/deals/stages.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/deals/stageColors.ts",
           "type": "registry:component"
         },
         {
@@ -613,6 +649,10 @@
         },
         {
           "path": "src/components/atomic-crm/deals/dealUtils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/deals/StageFilter.tsx",
           "type": "registry:component"
         },
         {

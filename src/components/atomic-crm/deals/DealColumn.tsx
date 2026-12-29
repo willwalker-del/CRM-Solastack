@@ -1,9 +1,13 @@
 import { Droppable } from "@hello-pangea/dnd";
+import { useTranslate } from "ra-core";
+import type { CSSProperties } from "react";
+import { cn } from "@/lib/utils";
 
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Deal } from "../types";
-import { findDealLabel } from "./dealUtils";
 import { DealCard } from "./DealCard";
+import { findDealLabel, getCompactCurrencyOptions } from "./dealUtils";
+import { getStageColor } from "./stageColors";
 
 export const DealColumn = ({
   stage,
@@ -12,33 +16,53 @@ export const DealColumn = ({
   stage: string;
   deals: Deal[];
 }) => {
-  const totalAmount = deals.reduce((sum, deal) => sum + deal.amount, 0);
+  const translate = useTranslate();
+  const totalAmount = deals.reduce((sum, deal) => sum + (deal.amount ?? 0), 0);
   const { dealStages, currency } = useConfigurationContext();
+  const label = findDealLabel(dealStages, stage);
+
   return (
-    <div className="flex-1 pb-8">
-      <div className="flex flex-col items-center">
-        <h3 className="text-base font-medium">
-          {findDealLabel(dealStages, stage)}
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          {totalAmount.toLocaleString("en-US", {
-            notation: "compact",
-            style: "currency",
-            currency,
-            currencyDisplay: "narrowSymbol",
-            minimumSignificantDigits: 3,
-          })}
+    <section
+      aria-label={label}
+      style={{ "--stage": getStageColor(dealStages, stage) } as CSSProperties}
+      className="flex min-w-54 max-w-md flex-1 flex-col overflow-hidden rounded-xl border bg-muted/50"
+    >
+      <header className="border-b bg-[color-mix(in_oklab,var(--stage)_14%,var(--background))] px-3 py-2.5">
+        <div className="flex items-center gap-2">
+          <span
+            aria-hidden
+            className="size-2.5 shrink-0 rounded-full bg-(--stage)"
+          />
+          <h3 className="min-w-0 flex-1 truncate text-sm font-semibold">
+            {label}
+          </h3>
+          <span className="text-sm text-foreground/70 tabular-nums">
+            {deals.length}
+          </span>
+        </div>
+        <p className="mt-0.5 pl-4.5 text-sm text-foreground/70 tabular-nums">
+          {totalAmount.toLocaleString(
+            "en-US",
+            getCompactCurrencyOptions(currency),
+          )}
         </p>
-      </div>
+      </header>
       <Droppable droppableId={stage}>
         {(droppableProvided, snapshot) => (
           <div
             ref={droppableProvided.innerRef}
             {...droppableProvided.droppableProps}
-            className={`flex flex-col rounded-2xl mt-2 gap-2 ${
-              snapshot.isDraggingOver ? "bg-muted" : ""
-            }`}
+            className={cn(
+              "min-h-32 flex-1 p-2 transition-colors",
+              snapshot.isDraggingOver &&
+                "bg-[color-mix(in_oklab,var(--stage)_12%,transparent)]",
+            )}
           >
+            {deals.length === 0 && !snapshot.isDraggingOver ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                {translate("resources.deals.empty_stage")}
+              </p>
+            ) : null}
             {deals.map((deal, index) => (
               <DealCard key={deal.id} deal={deal} index={index} />
             ))}
@@ -46,6 +70,6 @@ export const DealColumn = ({
           </div>
         )}
       </Droppable>
-    </div>
+    </section>
   );
 };

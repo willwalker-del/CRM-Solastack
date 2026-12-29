@@ -8,9 +8,11 @@ import type { Deal } from "../types";
 import { DealColumn } from "./DealColumn";
 import type { DealsByStage } from "./stages";
 import { getDealsByStage } from "./stages";
+import { useVisibleStages } from "./useVisibleStages";
 
 export const DealListContent = () => {
   const { dealStages } = useConfigurationContext();
+  const { visibleStages } = useVisibleStages();
   const { data: unorderedDeals, isPending, refetch } = useListContext<Deal>();
   const dataProvider = useDataProvider();
 
@@ -72,8 +74,8 @@ export const DealListContent = () => {
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div className="flex gap-4">
-        {dealStages.map((stage) => (
+      <div className="flex gap-3 overflow-x-auto pb-3">
+        {visibleStages.map((stage) => (
           <DealColumn
             stage={stage.value}
             deals={dealsByStage[stage.value]}

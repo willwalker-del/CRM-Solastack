@@ -234,6 +234,13 @@ export const englishCrmMessages = {
       },
       invalid_date: "Invalid date",
       no_closing_date: "No closing date",
+      empty_stage: "No deals",
+      stage_filter: {
+        label: "Stages",
+        only: "Only",
+        show_all: "Show all stages",
+        show_only: "Show only %{stage}",
+      },
     },
     notes: {
       name: "Note |||| Notes",

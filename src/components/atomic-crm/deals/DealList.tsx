@@ -27,6 +27,7 @@ import { DealEmpty } from "./DealEmpty";
 import { DealListContent } from "./DealListContent";
 import { DealShow } from "./DealShow";
 import { OnlyMineInput } from "./OnlyMineInput";
+import { StageFilter } from "./StageFilter";
 
 const DealList = () => {
   const { identity } = useGetIdentity();
@@ -87,6 +88,8 @@ const DealList = () => {
       filters={dealFilters}
       actions={<DealActions />}
       pagination={null}
+      // lets the layout give the board more room than the other pages
+      className="wide-page"
     >
       <DealLayout />
     </List>
@@ -126,6 +129,7 @@ const DealLayout = () => {
 
 const DealActions = () => (
   <TopToolbar>
+    <StageFilter />
     <FilterButton />
     <DataImportButton resource="deals" />
     <ExportButton />

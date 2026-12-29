@@ -17,6 +17,16 @@ export const formatDealCategories = (
     )
     .join(", ");
 
+/** Short amounts for the board, e.g. $4.5K or $123K. */
+export const getCompactCurrencyOptions = (currency: string) =>
+  ({
+    notation: "compact",
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    maximumSignificantDigits: 3,
+  }) satisfies Intl.NumberFormatOptions;
+
 export function getRelativeTimeString(
   dateString: string,
   locale = "en",

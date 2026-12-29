@@ -238,6 +238,13 @@ export const frenchCrmMessages = {
       },
       invalid_date: "Date invalide",
       no_closing_date: "Aucune date de clôture",
+      empty_stage: "Aucune affaire",
+      stage_filter: {
+        label: "Étapes",
+        only: "Seule",
+        show_all: "Afficher toutes les étapes",
+        show_only: "Afficher uniquement %{stage}",
+      },
     },
     notes: {
       name: "Note |||| Notes",
