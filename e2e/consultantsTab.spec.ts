@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-test("the Consultants tab sits between Schools and Deals", async ({
+test("consultants can be added and managed from their tab", async ({
   page,
   isMobile,
   createSales,
@@ -30,4 +30,18 @@ test("the Consultants tab sits between Schools and Deals", async ({
   await expect(
     page.getByRole("heading", { name: "No consultants found" }),
   ).toBeVisible();
+
+  await page.getByRole("link", { name: "Create Consultant" }).click();
+  await page.getByPlaceholder("Consultant name").fill("Jordan Lee");
+  await page.getByLabel("Specialty").fill("Curriculum design");
+  await page.getByRole("button", { name: "Create Consultant" }).click();
+  await expect(page.getByRole("heading", { name: "Jordan Lee" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Edit consultant" }).click();
+  await page.getByLabel("Organization").fill("Lee Advisory");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Organization: Lee Advisory")).toBeVisible();
+
+  await page.getByRole("link", { name: "Consultants" }).click();
+  await expect(page.getByRole("link", { name: /Jordan Lee/ })).toBeVisible();
 });

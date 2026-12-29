@@ -12,6 +12,7 @@ import { DataImportButton } from "./DataImportButton";
 import { AllResources, SingleResource } from "./DataImportButton.stories";
 import type { ImportRow, ProcessImportBatch } from "./types";
 import { useCompanyImport } from "./useCompanyImport";
+import { useConsultantImport } from "./useConsultantImport";
 import { useDealImport } from "./useDealImport";
 
 const mockIsMobile = vi.hoisted(() => vi.fn(() => false));
@@ -100,6 +101,7 @@ describe("DataImportButton", () => {
   it.each([
     ["contacts", "Import contacts"],
     ["companies", "Import schools"],
+    ["consultants", "Import consultants"],
     ["deals", "Import deals"],
   ] as const)(
     "imports %s from a dialog with no resource to pick",
@@ -155,6 +157,22 @@ describe("DataImportButton", () => {
     // An unknown sector is dropped rather than stored as a free-text value
     expect(companies[1].sector).toBeUndefined();
     expect(companies[1].size).toBeUndefined();
+  });
+
+  it("imports consultants, mapping status labels", async () => {
+    const { dataProvider, screen } = await renderImport(useConsultantImport, [
+      { name: "Jordan Lee", specialty: "Curriculum design", status: "Warm" },
+    ]);
+
+    await screen.getByRole("button", { name: "run import" }).click();
+    await expect.element(screen.getByText("imported")).toBeVisible();
+
+    const { data: consultants } = await listAll(dataProvider, "consultants");
+    expect(consultants[0]).toMatchObject({
+      name: "Jordan Lee",
+      specialty: "Curriculum design",
+      status: "warm",
+    });
   });
 
   it("coerces an arbitrary company size into a renderable bucket", async () => {

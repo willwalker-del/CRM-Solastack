@@ -32,6 +32,10 @@ create or replace trigger set_knowledge_base_file_sales_id_trigger
     before insert on public.knowledge_base_files
     for each row execute function public.set_sales_id_default();
 
+create or replace trigger set_consultant_sales_id_trigger
+    before insert on public.consultants
+    for each row execute function public.set_sales_id_default();
+
 -- Auto-fetch company logo from website favicon on save
 create or replace trigger company_saved
     before insert or update on public.companies

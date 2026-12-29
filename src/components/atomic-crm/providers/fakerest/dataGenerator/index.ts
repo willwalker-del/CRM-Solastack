@@ -1,4 +1,5 @@
 import { generateCompanies } from "./companies";
+import { generateConsultants } from "./consultants";
 import { generateContactNotes } from "./contactNotes";
 import { generateContacts } from "./contacts";
 import { generateDealNotes } from "./dealNotes";
@@ -21,6 +22,7 @@ export default (): Db => {
   db.deal_notes = generateDealNotes(db);
   db.tasks = generateTasks(db);
   db.knowledge_base_files = generateKnowledgeBaseFiles(db);
+  db.consultants = generateConsultants(db);
   db.configuration = [
     {
       id: 1,

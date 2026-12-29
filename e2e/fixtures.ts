@@ -15,6 +15,7 @@ const TABLES = [
   "deals",
   "contacts",
   "companies",
+  "consultants",
   "tags",
   "favicons_excluded_domains",
   "configuration",

@@ -344,6 +344,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/providers/fakerest/dataGenerator/consultants.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/providers/fakerest/dataGenerator/companies.ts",
           "type": "registry:component"
         },
@@ -465,6 +469,10 @@
         },
         {
           "path": "src/components/atomic-crm/misc/unsupportedDomains.const.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/misc/isUrl.ts",
           "type": "registry:component"
         },
         {
@@ -712,6 +720,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/dataImport/useConsultantImport.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/dataImport/useCompanyResolver.ts",
           "type": "registry:component"
         },
@@ -896,7 +908,51 @@
           "type": "registry:component"
         },
         {
-          "path": "src/components/atomic-crm/consultants/ConsultantsPage.tsx",
+          "path": "src/components/atomic-crm/consultants/normalizeConsultant.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantShow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantListFilter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantList.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantInputs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantEmpty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantEdit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantCreate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantAvatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/consultants/ConsultantAside.tsx",
           "type": "registry:component"
         },
         {

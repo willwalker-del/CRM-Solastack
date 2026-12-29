@@ -15,24 +15,12 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 import ImageEditorField from "../misc/ImageEditorField";
 import { isLinkedinUrl } from "../misc/isLinkedInUrl";
+import { isUrl } from "../misc/isUrl";
 import { StatusSelector } from "../notes/StatusSelector";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company, Sale } from "../types";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
 import { sizes } from "./sizes";
-
-const isUrl = (url: string) => {
-  if (!url) return;
-  const UrlRegex = new RegExp(
-    /^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([-.]{1}[a-z0-9]+)*\.[a-z]{2,63}(:[0-9]{1,5})?(\/.*)?$/i,
-  );
-  if (!UrlRegex.test(url)) {
-    return {
-      message: "crm.validation.invalid_url",
-      args: { _: "Must be a valid URL" },
-    };
-  }
-};
 
 export const CompanyInputs = () => {
   const isMobile = useIsMobile();

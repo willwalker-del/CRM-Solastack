@@ -76,6 +76,27 @@ export type Company = {
   nb_deals?: number;
 } & Pick<RaRecord, "id">;
 
+export type Consultant = {
+  name: string;
+  avatar?: RAFile | null;
+  organization?: string | null;
+  specialty?: string | null;
+  email?: string | null;
+  phone_number?: string | null;
+  website?: string | null;
+  linkedin_url?: string | null;
+  status?: string | null;
+  address?: string | null;
+  city?: string | null;
+  zipcode?: string | null;
+  state_abbr?: string | null;
+  country?: string | null;
+  description?: string | null;
+  context_links?: string[] | null;
+  sales_id?: Identifier;
+  created_at: string;
+} & Pick<RaRecord, "id">;
+
 export type EmailAndType = {
   email: string;
   type: "Work" | "Home" | "Other";

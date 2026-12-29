@@ -15,6 +15,7 @@ alter table public.tasks enable row level security;
 alter table public.configuration enable row level security;
 alter table public.favicons_excluded_domains enable row level security;
 alter table public.knowledge_base_files enable row level security;
+alter table public.consultants enable row level security;
 alter table public.user_invitations enable row level security;
 
 -- Companies
@@ -70,6 +71,12 @@ create policy "Enable update for admins" on public.configuration for update to a
 -- Favicons excluded domains
 create policy "Enable read access for authenticated users" on public.favicons_excluded_domains for select to authenticated using (true);
 create policy "Enable access for authenticated users only" on public.favicons_excluded_domains to authenticated using ((select public.is_active_sale())) with check ((select public.is_active_sale()));
+
+-- Consultants
+create policy "Enable read access for authenticated users" on public.consultants for select to authenticated using (true);
+create policy "Enable insert for authenticated users only" on public.consultants for insert to authenticated with check ((select public.is_active_sale()));
+create policy "Enable update for authenticated users only" on public.consultants for update to authenticated using ((select public.is_active_sale())) with check ((select public.is_active_sale()));
+create policy "Enable delete for authenticated users only" on public.consultants for delete to authenticated using ((select public.is_active_sale()));
 
 -- Knowledge base files
 create policy "Enable read access for authenticated users" on public.knowledge_base_files for select to authenticated using (true);

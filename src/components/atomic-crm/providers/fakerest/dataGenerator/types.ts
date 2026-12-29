@@ -1,5 +1,6 @@
 import type {
   Company,
+  Consultant,
   Contact,
   ContactNote,
   Deal,
@@ -13,6 +14,7 @@ import type { ConfigurationContextValue } from "../../../root/ConfigurationConte
 
 export interface Db {
   companies: Company[];
+  consultants: Consultant[];
   contacts: Contact[];
   contact_notes: ContactNote[];
   deals: Deal[];

@@ -10,6 +10,7 @@ import fakeRestDataProvider from "ra-data-fakerest";
 
 import type {
   Company,
+  Consultant,
   Contact,
   ContactNote,
   Deal,
@@ -65,6 +66,11 @@ const processCompanyLogo = async (params: any) => {
     },
   };
 };
+
+const stripRawFile = (avatar: any) =>
+  avatar?.rawFile instanceof File
+    ? { src: avatar.src, title: avatar.title }
+    : avatar;
 
 async function processContactAvatar(
   params: UpdateParams<Contact>,
@@ -213,7 +219,9 @@ export const createDataProvider = ({
         const start = (page - 1) * perPage;
         return { data: all.slice(start, start + perPage), total: all.length };
       }
-      if (resource === "companies" && params.sort?.field === "status") {
+      const hasStatusAndLocation =
+        resource === "companies" || resource === "consultants";
+      if (hasStatusAndLocation && params.sort?.field === "status") {
         // Mirror companies_summary.status_rank: configured order, unset last.
         const { data: all } = await baseDataProvider.getList<Company>(
           resource,
@@ -242,7 +250,7 @@ export const createDataProvider = ({
           total: all.length,
         };
       }
-      if (resource === "companies" && params.sort?.field === "location") {
+      if (hasStatusAndLocation && params.sort?.field === "location") {
         // Mirror the Supabase provider: by state, then city, unset last.
         const { data: all } = await baseDataProvider.getList<Company>(
           resource,
@@ -721,6 +729,27 @@ export const createDataProvider = ({
           return result;
         },
       } satisfies ResourceCallbacks<Company>,
+      {
+        resource: "consultants",
+        beforeCreate: async (params) => ({
+          ...params,
+          data: {
+            ...params.data,
+            avatar: stripRawFile(params.data.avatar),
+            created_at: new Date().toISOString(),
+          },
+        }),
+        beforeUpdate: async (params) =>
+          params.data.avatar === undefined
+            ? params
+            : {
+                ...params,
+                data: {
+                  ...params.data,
+                  avatar: stripRawFile(params.data.avatar),
+                },
+              },
+      } satisfies ResourceCallbacks<Consultant>,
       {
         resource: "deals",
         beforeCreate: async (params) => {

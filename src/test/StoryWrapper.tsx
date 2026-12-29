@@ -48,6 +48,7 @@ const baseSale: Sale = {
 export const createCrmDb = (overrides: Partial<Db> = {}): Db =>
   ({
     companies: [],
+    consultants: [],
     configuration: [{ config: {}, id: 1 }],
     contact_notes: [],
     contacts: [],

@@ -6,7 +6,6 @@ import { ThemeModeToggle } from "@/components/admin/theme-mode-toggle";
 import { UserMenu } from "@/components/admin/user-menu";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
-import { ConsultantsPage } from "../consultants/ConsultantsPage";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { ImportPage } from "../misc/ImportPage";
 import { ChangelogPage } from "../misc/ChangelogPage";
@@ -24,8 +23,8 @@ const Header = () => {
     currentPath = "/contacts";
   } else if (matchPath("/companies/*", location.pathname)) {
     currentPath = "/companies";
-  } else if (matchPath(ConsultantsPage.path, location.pathname)) {
-    currentPath = ConsultantsPage.path;
+  } else if (matchPath("/consultants/*", location.pathname)) {
+    currentPath = "/consultants";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
   } else if (matchPath("/knowledge_base_files/*", location.pathname)) {
@@ -80,9 +79,11 @@ const Header = () => {
                     isActive={currentPath === "/companies"}
                   />
                   <NavigationTab
-                    label={translate("crm.consultants.title")}
-                    to={ConsultantsPage.path}
-                    isActive={currentPath === ConsultantsPage.path}
+                    label={translate("resources.consultants.name", {
+                      smart_count: 2,
+                    })}
+                    to="/consultants"
+                    isActive={currentPath === "/consultants"}
                   />
                   <NavigationTab
                     label={translate("resources.deals.name", {

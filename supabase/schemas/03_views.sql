@@ -150,3 +150,44 @@ group by co.id, c.name;
 -- function exposes only whether a user exists.
 create or replace view public.init_state with (security_invoker = on) as
 select public.is_initialized()::integer::bigint as is_initialized;
+
+create or replace view public.consultants_summary with (security_invoker = on) as
+select
+    c.id,
+    c.created_at,
+    c.name,
+    c.avatar,
+    c.organization,
+    c.specialty,
+    c.email,
+    c.phone_number,
+    c.website,
+    c.linkedin_url,
+    c.status,
+    c.address,
+    c.city,
+    c.zipcode,
+    c.state_abbr,
+    c.country,
+    c.description,
+    c.context_links,
+    c.sales_id,
+    -- Position of the status in the configured list, so sorting follows the
+    -- pipeline order (cold to live) instead of the alphabet.
+    (
+        select s.position
+        from jsonb_array_elements(
+            coalesce(
+                (
+                    select cfg.config -> 'noteStatuses'
+                    from public.configuration cfg
+                    where cfg.id = 1
+                        and jsonb_typeof(cfg.config -> 'noteStatuses') = 'array'
+                ),
+                '[{"value":"cold"},{"value":"warm"},{"value":"hot"},{"value":"in-contract"},{"value":"live-school"}]'::jsonb
+            )
+        ) with ordinality as s(item, position)
+        where s.item ->> 'value' = c.status
+        limit 1
+    ) as status_rank
+from public.consultants c;

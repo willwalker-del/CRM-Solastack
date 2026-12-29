@@ -91,17 +91,17 @@ const getDataProviderWithCustomMethods = () => {
   return {
     ...baseDataProvider,
     async getList(resource: string, params: GetListParams) {
-      if (resource === "companies") {
+      if (resource === "companies" || resource === "consultants") {
         const listParams = params.sort
           ? { ...params, sort: getCompanySort(params.sort) }
           : params;
         const { data, ...rest } = await baseDataProvider.getList(
-          "companies_summary",
+          `${resource}_summary`,
           listParams,
         );
         return {
           ...rest,
-          data: data.map(({ status_rank: _, ...company }: any) => company),
+          data: data.map(({ status_rank: _, ...record }: any) => record),
         };
       }
       if (resource === "contacts") {
@@ -128,13 +128,13 @@ const getDataProviderWithCustomMethods = () => {
       return baseDataProvider.getList(resource, params);
     },
     async getOne(resource: string, params: any) {
-      if (resource === "companies") {
+      if (resource === "companies" || resource === "consultants") {
         const { data } = await baseDataProvider.getOne(
-          "companies_summary",
+          `${resource}_summary`,
           params,
         );
-        const { status_rank: _, ...company } = data;
-        return { data: company };
+        const { status_rank: _, ...record } = data;
+        return { data: record };
       }
       if (resource === "contacts") {
         return baseDataProvider.getOne("contacts_summary", params);
@@ -521,6 +521,23 @@ const lifeCycleCallbacks: ResourceCallbacks[] = [
     beforeUpdate: async (params) => {
       return await processCompanyLogo(params);
     },
+  },
+  {
+    resource: "consultants",
+    beforeGetList: async (params) => {
+      return applyFullTextSearch([
+        "name",
+        "organization",
+        "specialty",
+        "phone_number",
+        "website",
+        "zipcode",
+        "city",
+        "state_abbr",
+      ])(params);
+    },
+    beforeCreate: processContactAvatar,
+    beforeUpdate: processContactAvatar,
   },
   {
     resource: "contacts_summary",

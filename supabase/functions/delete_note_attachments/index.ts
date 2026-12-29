@@ -114,6 +114,7 @@ const getUnreferencedNames = async (names: string[]): Promise<string[]> => {
       select attachments::text as text from public.contact_notes
       union all select attachments::text from public.deal_notes
       union all select logo::text from public.companies
+      union all select avatar::text from public.consultants
       union all select avatar::text from public.contacts
       union all select avatar::text from public.sales
       union all select config::text from public.configuration

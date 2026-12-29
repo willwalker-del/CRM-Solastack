@@ -3,14 +3,21 @@ import { useResourceDefinitions } from "ra-core";
 import type { ContactImportSchema } from "../contacts/useContactImport";
 import { useContactImport } from "../contacts/useContactImport";
 import companiesSampleCsv from "./companies_sample.csv?raw";
+import consultantsSampleCsv from "./consultants_sample.csv?raw";
 import dealsSampleCsv from "./deals_sample.csv?raw";
 import contactsSampleCsv from "../contacts/contacts_export.csv?raw";
 import type { ImportableResource } from "./types";
 import { useCompanyImport } from "./useCompanyImport";
+import { useConsultantImport } from "./useConsultantImport";
 import { useDealImport } from "./useDealImport";
 
 /** Every resource a CSV can be imported into, in the order the dialog offers them. */
-export const IMPORTABLE_RESOURCES = ["contacts", "companies", "deals"] as const;
+export const IMPORTABLE_RESOURCES = [
+  "contacts",
+  "companies",
+  "consultants",
+  "deals",
+] as const;
 
 export type ImportableResourceName = (typeof IMPORTABLE_RESOURCES)[number];
 
@@ -22,6 +29,7 @@ export type ImportableResourceName = (typeof IMPORTABLE_RESOURCES)[number];
 export function useImportableResources(): ImportableResource[] {
   const processContacts = useContactImport();
   const processCompanies = useCompanyImport();
+  const processConsultants = useConsultantImport();
   const processDeals = useDealImport();
   const definitions = useResourceDefinitions();
 
@@ -41,6 +49,12 @@ export function useImportableResources(): ImportableResource[] {
       // a "02134" zipcode would otherwise be stored as 2134.
       textColumns: ["zipcode", "phone_number", "tax_identifier"],
       processBatch: processCompanies,
+    },
+    {
+      name: "consultants",
+      sampleCsv: consultantsSampleCsv,
+      textColumns: ["zipcode", "phone_number"],
+      processBatch: processConsultants,
     },
     { name: "deals", sampleCsv: dealsSampleCsv, processBatch: processDeals },
   ];
