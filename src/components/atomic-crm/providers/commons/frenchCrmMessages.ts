@@ -14,6 +14,7 @@ export const frenchCrmMessages = {
         nb_contacts: "Nombre de contacts",
         revenue: "Chiffre d'affaires",
         sector: "Secteur",
+        status: "Statut",
         size: "Taille de l'école",
         tax_identifier: "Identifiant fiscal",
         address: "Adresse",

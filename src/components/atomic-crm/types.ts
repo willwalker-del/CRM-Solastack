@@ -55,6 +55,7 @@ export type Company = {
   name: string;
   logo: RAFile;
   sector: string;
+  status?: string | null;
   size: 249 | 499 | 999 | 1999 | 2000;
   linkedin_url: string;
   website: string;

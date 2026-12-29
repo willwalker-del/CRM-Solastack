@@ -9,7 +9,10 @@ import {
 } from "faker/locale/en_US";
 
 import { randomDate } from "./utils";
-import { defaultCompanySectors } from "../../../root/defaultConfiguration";
+import {
+  defaultCompanySectors,
+  defaultNoteStatuses,
+} from "../../../root/defaultConfiguration";
 import type { Company, RAFile } from "../../../types";
 import type { Db } from "./types";
 
@@ -28,6 +31,7 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
         src: `https://marmelab.com/react-admin-crm/logos/${id}.png`,
       } as RAFile,
       sector: random.arrayElement(defaultCompanySectors).value,
+      status: random.arrayElement(defaultNoteStatuses).value,
       size: random.arrayElement(sizes) as 249 | 499 | 999 | 1999 | 2000,
       linkedin_url: `https://www.linkedin.com/company/${name
         .toLowerCase()

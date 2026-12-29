@@ -16,6 +16,7 @@ import { formatLocalizedDate } from "../misc/RelativeDate";
 import { AsideSection } from "../misc/AsideSection";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company } from "../types";
+import { CompanyStatusSelector } from "./CompanyInputs";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
 import { sizes } from "./sizes";
 import { useGetSalesName } from "../sales/useGetSalesName";
@@ -38,6 +39,12 @@ export const CompanyAside = ({ link = "edit" }: CompanyAsideProps) => {
           <ShowButton label={translate("resources.companies.action.show")} />
         )}
       </div>
+
+      {link === "edit" && (
+        <AsideSection title={translate("resources.companies.fields.status")}>
+          <CompanyStatusSelector />
+        </AsideSection>
+      )}
 
       <CompanyInfo record={record} />
 

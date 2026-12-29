@@ -18,11 +18,12 @@ export const CompanyCard = (props: { record?: Company }) => {
   const createPath = useCreatePath();
   const record = useRecordContext<Company>(props);
   const translate = useTranslate();
-  const { companySectors } = useConfigurationContext();
+  const { companySectors, noteStatuses } = useConfigurationContext();
   if (!record) return null;
 
   const sector = companySectors.find((s) => s.value === record.sector);
   const sectorLabel = sector?.label;
+  const status = noteStatuses.find((s) => s.value === record.status);
 
   return (
     <Link
@@ -33,12 +34,21 @@ export const CompanyCard = (props: { record?: Company }) => {
       })}
       className="no-underline"
     >
-      <Card className="h-[200px] flex flex-col justify-between p-4 hover:bg-muted">
+      <Card className="h-full min-h-[200px] flex flex-col justify-between p-4 hover:bg-muted">
         <div className="flex flex-col items-center gap-1">
           <CompanyAvatar />
           <div className="text-center mt-1">
             <h6 className="text-sm font-medium">{record.name}</h6>
             <p className="text-xs text-muted-foreground">{sectorLabel}</p>
+            {status && (
+              <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-medium">
+                <span
+                  className="inline-block w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: status.color }}
+                />
+                {status.label}
+              </p>
+            )}
           </div>
         </div>
         <div className="flex flex-row w-full justify-between gap-2">

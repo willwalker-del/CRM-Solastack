@@ -43,7 +43,8 @@ create table public.companies (
     description text,
     revenue text,
     tax_identifier text,
-    logo jsonb
+    logo jsonb,
+    status text
 );
 
 create table public.contacts (

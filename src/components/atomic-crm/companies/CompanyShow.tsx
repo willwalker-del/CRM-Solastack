@@ -30,6 +30,7 @@ import { TagsList } from "../contacts/TagsList";
 import { findDealLabel, formatDealCategories } from "../deals/dealUtils";
 import { MobileContent } from "../layout/MobileContent";
 import MobileHeader from "../layout/MobileHeader";
+import { AsideSection } from "../misc/AsideSection";
 import { MobileBackButton } from "../misc/MobileBackButton";
 import { formatRelativeDate } from "../misc/RelativeDate";
 import { Status } from "../misc/Status";
@@ -44,6 +45,7 @@ import {
 } from "./CompanyAside";
 import { CompanyAvatar } from "./CompanyAvatar";
 import { CompanyContactsMobile } from "./CompanyContactsMobile";
+import { CompanyStatusSelector } from "./CompanyInputs";
 
 export const CompanyShow = (props: ShowBaseProps = {}) => {
   const isMobile = useIsMobile();
@@ -82,6 +84,9 @@ const CompanyShowContentMobile = () => {
             </div>
           </div>
         </div>
+        <AsideSection title={translate("resources.companies.fields.status")}>
+          <CompanyStatusSelector />
+        </AsideSection>
         <CompanyInfo record={record} />
         <CompanyContactsMobile record={record} />
         <AddressInfo record={record} />

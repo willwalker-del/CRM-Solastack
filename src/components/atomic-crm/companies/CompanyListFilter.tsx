@@ -1,9 +1,10 @@
-import { Building, Truck, Users } from "lucide-react";
+import { Building, TrendingUp, Truck, Users } from "lucide-react";
 import { FilterLiveForm, useGetIdentity, useTranslate } from "ra-core";
 import { ToggleFilterButton } from "@/components/admin/toggle-filter-button";
 import { SearchInput } from "@/components/admin/search-input";
 
 import { FilterCategory } from "../filters/FilterCategory";
+import { Status } from "../misc/Status";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { AccountManagerFilter } from "../sales/AccountManagerInput";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
@@ -11,7 +12,7 @@ import { sizes } from "./sizes";
 
 export const CompanyListFilter = () => {
   const { identity } = useGetIdentity();
-  const { companySectors } = useConfigurationContext();
+  const { companySectors, noteStatuses } = useConfigurationContext();
   const translate = useTranslate();
   const translatedSizes = sizes.map((size) => ({
     ...size,
@@ -22,6 +23,24 @@ export const CompanyListFilter = () => {
       <FilterLiveForm>
         <SearchInput source="q" />
       </FilterLiveForm>
+
+      <FilterCategory
+        icon={<TrendingUp className="h-4 w-4" />}
+        label="resources.companies.fields.status"
+      >
+        {noteStatuses.map((status) => (
+          <ToggleFilterButton
+            className="w-full justify-between"
+            key={status.value}
+            label={
+              <span>
+                {status.label} <Status status={status.value} />
+              </span>
+            }
+            value={{ status: status.value }}
+          />
+        ))}
+      </FilterCategory>
 
       <FilterCategory
         icon={<Building className="h-4 w-4" />}

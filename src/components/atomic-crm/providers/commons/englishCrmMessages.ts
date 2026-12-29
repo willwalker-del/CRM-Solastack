@@ -12,6 +12,7 @@ export const englishCrmMessages = {
         nb_contacts: "Number of contacts",
         revenue: "Revenue",
         sector: "Sector",
+        status: "Status",
         size: "School size",
         tax_identifier: "Tax Identifier",
         address: "Address",

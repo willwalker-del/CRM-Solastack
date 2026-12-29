@@ -126,13 +126,15 @@ async function createNotes({
 async function createCompany({
   name,
   salesId,
+  status,
 }: {
   name: string;
   salesId: string | number;
+  status?: string;
 }) {
   const { data, error } = await adminSupabase
     .from("companies")
-    .insert({ name, sales_id: salesId })
+    .insert({ name, sales_id: salesId, status })
     .select("id")
     .single();
 

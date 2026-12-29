@@ -68,7 +68,19 @@ const getDataProviderWithCustomMethods = () => {
     ...baseDataProvider,
     async getList(resource: string, params: GetListParams) {
       if (resource === "companies") {
-        return baseDataProvider.getList("companies_summary", params);
+        // Sort statuses in their configured order, not alphabetically.
+        const listParams =
+          params.sort?.field === "status"
+            ? { ...params, sort: { ...params.sort, field: "status_rank" } }
+            : params;
+        const { data, ...rest } = await baseDataProvider.getList(
+          "companies_summary",
+          listParams,
+        );
+        return {
+          ...rest,
+          data: data.map(({ status_rank: _, ...company }: any) => company),
+        };
       }
       if (resource === "contacts") {
         return baseDataProvider.getList("contacts_summary", params);
@@ -95,7 +107,12 @@ const getDataProviderWithCustomMethods = () => {
     },
     async getOne(resource: string, params: any) {
       if (resource === "companies") {
-        return baseDataProvider.getOne("companies_summary", params);
+        const { data } = await baseDataProvider.getOne(
+          "companies_summary",
+          params,
+        );
+        const { status_rank: _, ...company } = data;
+        return { data: company };
       }
       if (resource === "contacts") {
         return baseDataProvider.getOne("contacts_summary", params);

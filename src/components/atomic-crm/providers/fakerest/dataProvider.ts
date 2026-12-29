@@ -23,6 +23,7 @@ import type {
   Task,
 } from "../../types";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
+import { defaultNoteStatuses } from "../../root/defaultConfiguration";
 import { getActivityLog } from "../commons/activity";
 import { getCompanyAvatar } from "../commons/getCompanyAvatar";
 import { getContactAvatar } from "../commons/getContactAvatar";
@@ -199,6 +200,35 @@ export const createDataProvider = ({
         const { page, perPage } = pagination;
         const start = (page - 1) * perPage;
         return { data: all.slice(start, start + perPage), total: all.length };
+      }
+      if (resource === "companies" && params.sort?.field === "status") {
+        // Mirror companies_summary.status_rank: configured order, unset last.
+        const { data: all } = await baseDataProvider.getList<Company>(
+          resource,
+          { ...params, pagination: { page: 1, perPage: 100000 } },
+        );
+        const { data: configuration } = await baseDataProvider.getOne(
+          "configuration",
+          { id: 1 },
+        );
+        const statuses: { value: string }[] =
+          configuration?.config?.noteStatuses ?? defaultNoteStatuses;
+        const rank = (company: Company) =>
+          statuses.findIndex((status) => status.value === company.status);
+        const direction = params.sort.order === "DESC" ? -1 : 1;
+        const sorted = [...all].sort((a, b) => {
+          const [rankA, rankB] = [rank(a), rank(b)];
+          if (rankA === -1 || rankB === -1) {
+            return Number(rankA === -1) - Number(rankB === -1);
+          }
+          return (rankA - rankB) * direction;
+        });
+        const { page, perPage } = params.pagination;
+        const start = (page - 1) * perPage;
+        return {
+          data: sorted.slice(start, start + perPage),
+          total: all.length,
+        };
       }
       return baseDataProvider.getList(resource, params);
     },

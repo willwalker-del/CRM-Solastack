@@ -50,6 +50,7 @@ export const defaultNoteStatuses = [
   { value: "warm", label: "Warm", color: "#e8cb7d" },
   { value: "hot", label: "Hot", color: "#e88b7d" },
   { value: "in-contract", label: "In Contract", color: "#a4e87d" },
+  { value: "live-school", label: "Live School", color: "#b79be8" },
 ];
 
 export const defaultTaskTypes = [

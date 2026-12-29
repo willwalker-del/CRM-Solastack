@@ -12,7 +12,7 @@ import type { ImportCell, ProcessImportBatch } from "./types";
  * left empty — except `name`, which the database requires.
  */
 export function useCompanyImport(): ProcessImportBatch {
-  const { companySectors } = useConfigurationContext();
+  const { companySectors, noteStatuses } = useConfigurationContext();
   const { identity } = useGetIdentity();
   const dataProvider = useDataProvider();
 
@@ -24,6 +24,7 @@ export function useCompanyImport(): ProcessImportBatch {
             data: {
               name: toText(row.name),
               sector: toConfiguredValue(row.sector, companySectors),
+              status: toConfiguredValue(row.status, noteStatuses),
               size: sizeOf(row.size),
               linkedin_url: toText(row.linkedin_url),
               website: toText(row.website),
@@ -42,7 +43,7 @@ export function useCompanyImport(): ProcessImportBatch {
           }),
         ),
       ),
-    [companySectors, dataProvider, identity?.id],
+    [companySectors, noteStatuses, dataProvider, identity?.id],
   );
 }
 

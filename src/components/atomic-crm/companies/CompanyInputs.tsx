@@ -1,4 +1,10 @@
-import { required, useRecordContext, useTranslate } from "ra-core";
+import {
+  required,
+  useNotify,
+  useRecordContext,
+  useTranslate,
+  useUpdate,
+} from "ra-core";
 import { ReferenceInput } from "@/components/admin/reference-input";
 import { TextInput } from "@/components/admin/text-input";
 import { SelectInput } from "@/components/admin/select-input";
@@ -9,6 +15,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 import ImageEditorField from "../misc/ImageEditorField";
 import { isLinkedinUrl } from "../misc/isLinkedInUrl";
+import { StatusSelector } from "../notes/StatusSelector";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company, Sale } from "../types";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
@@ -96,7 +103,7 @@ const CompanyContactInputs = () => {
 
 const CompanyContextInputs = () => {
   const translate = useTranslate();
-  const { companySectors } = useConfigurationContext();
+  const { companySectors, noteStatuses } = useConfigurationContext();
   const translatedSizes = sizes.map((size) => ({
     ...size,
     name: getTranslatedCompanySizeLabel(size, translate),
@@ -108,6 +115,13 @@ const CompanyContextInputs = () => {
           _: "Context",
         })}
       </h6>
+      <SelectInput
+        source="status"
+        choices={noteStatuses}
+        optionText="label"
+        optionValue="value"
+        helperText={false}
+      />
       <SelectInput
         source="sector"
         choices={companySectors}
@@ -175,3 +189,46 @@ const CompanyAdditionalInformationInputs = () => {
 
 const saleOptionRenderer = (choice: Sale) =>
   `${choice.first_name} ${choice.last_name}`;
+
+export const CompanyStatusSelector = () => {
+  const record = useRecordContext<Company>();
+  const [update] = useUpdate<Company>();
+  const notify = useNotify();
+  if (!record) return null;
+
+  const handleStatusChange = (nextStatus: string) => {
+    const status = nextStatus || null;
+    if (status === (record.status || null)) return;
+
+    update(
+      "companies",
+      { id: record.id, data: { status }, previousData: record },
+      {
+        mutationMode: "optimistic",
+        onError: (error) => {
+          notify(
+            typeof error === "string"
+              ? error
+              : error?.message || "ra.notification.http_error",
+            {
+              type: "error",
+              messageArgs: {
+                _: typeof error === "string" ? error : error?.message,
+              },
+            },
+          );
+        },
+      },
+    );
+  };
+
+  return (
+    <div className="[&_button]:w-auto">
+      <StatusSelector
+        status={record.status ?? undefined}
+        setStatus={handleStatusChange}
+        triggerClassName="w-full"
+      />
+    </div>
+  );
+};

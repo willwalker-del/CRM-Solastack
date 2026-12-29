@@ -48,7 +48,7 @@ const CompanyListActions = () => {
   const translate = useTranslate();
   return (
     <TopToolbar>
-      <SortButton fields={["name", "created_at", "nb_contacts"]} />
+      <SortButton fields={["name", "status", "created_at", "nb_contacts"]} />
       <DataImportButton resource="companies" />
       <ExportButton />
       <CreateButton
