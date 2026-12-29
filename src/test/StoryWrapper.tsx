@@ -78,7 +78,7 @@ export const buildCompany = (overrides: Partial<Company> = {}): Company => ({
   revenue: "",
   sales_id: 0,
   sector: "Tech",
-  size: 10,
+  size: 499,
   state_abbr: "CA",
   tax_identifier: "",
   website: "",

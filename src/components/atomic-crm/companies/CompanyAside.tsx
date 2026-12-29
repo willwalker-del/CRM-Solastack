@@ -129,7 +129,7 @@ export const ContextInfo = ({ record }: { record: Company }) => {
           {translate("resources.companies.fields.sector")}: {sectorLabel}
         </span>
       )}
-      {record.size && (
+      {sizes.some(({ id }) => id === record.size) && (
         <span>
           {translate("resources.companies.fields.size")}:{" "}
           <SelectField source="size" choices={translatedSizes} />

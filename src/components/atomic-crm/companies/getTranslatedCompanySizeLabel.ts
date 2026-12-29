@@ -1,19 +1,19 @@
 type TranslateFn = (key: string, options?: { [key: string]: any }) => string;
 
 const defaultCompanySizeLabels: Record<number, string> = {
-  1: "1 employee",
-  10: "2-9 employees",
-  50: "10-49 employees",
-  250: "50-249 employees",
-  500: "250 or more employees",
+  249: "Under 250 students",
+  499: "250-499 students",
+  999: "500-999 students",
+  1999: "1,000-1,999 students",
+  2000: "2,000 or more students",
 };
 
 const companySizeTranslationKeys: Record<number, string> = {
-  1: "resources.companies.sizes.one_employee",
-  10: "resources.companies.sizes.two_to_nine_employees",
-  50: "resources.companies.sizes.ten_to_forty_nine_employees",
-  250: "resources.companies.sizes.fifty_to_two_hundred_forty_nine_employees",
-  500: "resources.companies.sizes.two_hundred_fifty_or_more_employees",
+  249: "resources.companies.sizes.under_250_students",
+  499: "resources.companies.sizes.from_250_to_499_students",
+  999: "resources.companies.sizes.from_500_to_999_students",
+  1999: "resources.companies.sizes.from_1000_to_1999_students",
+  2000: "resources.companies.sizes.from_2000_students",
 };
 
 export const getTranslatedCompanySizeLabel = (

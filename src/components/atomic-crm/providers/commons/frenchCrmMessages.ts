@@ -14,7 +14,7 @@ export const frenchCrmMessages = {
         nb_contacts: "Nombre de contacts",
         revenue: "Chiffre d'affaires",
         sector: "Secteur",
-        size: "Taille",
+        size: "Taille de l'école",
         tax_identifier: "Identifiant fiscal",
         address: "Adresse",
         city: "Ville",
@@ -51,11 +51,11 @@ export const frenchCrmMessages = {
       nb_contacts: "%{smart_count} contact |||| %{smart_count} contacts",
       nb_deals: "%{smart_count} affaire |||| %{smart_count} affaires",
       sizes: {
-        one_employee: "1 employé",
-        two_to_nine_employees: "2-9 employés",
-        ten_to_forty_nine_employees: "10-49 employés",
-        fifty_to_two_hundred_forty_nine_employees: "50-249 employés",
-        two_hundred_fifty_or_more_employees: "250 employés ou plus",
+        under_250_students: "Moins de 250 élèves",
+        from_250_to_499_students: "250-499 élèves",
+        from_500_to_999_students: "500-999 élèves",
+        from_1000_to_1999_students: "1 000-1 999 élèves",
+        from_2000_students: "2 000 élèves ou plus",
       },
       autocomplete: {
         create_error:

@@ -14,11 +14,11 @@ import type { Db } from "./types";
 import { randomDate, weightedBoolean } from "./utils";
 
 const maxContacts = {
-  1: 1,
-  10: 4,
-  50: 12,
-  250: 25,
-  500: 50,
+  249: 1,
+  499: 4,
+  999: 12,
+  1999: 25,
+  2000: 50,
 };
 
 const getRandomContactDetailsType = () =>

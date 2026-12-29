@@ -148,8 +148,8 @@ describe("DataImportButton", () => {
       city: "New York",
       name: "Acme",
       sector: "information-technology",
-      // 50 employees falls in the "50-249 employees" bucket
-      size: 250,
+      // 50 students falls in the "Under 250 students" bucket
+      size: 249,
       website: "https://acme.example",
     });
     // An unknown sector is dropped rather than stored as a free-text value
@@ -159,15 +159,15 @@ describe("DataImportButton", () => {
 
   it("coerces an arbitrary company size into a renderable bucket", async () => {
     const { dataProvider, screen } = await renderImport(useCompanyImport, [
-      { name: "Acme", size: 42 },
+      { name: "Acme", size: 1200 },
     ]);
 
     await screen.getByRole("button", { name: "run import" }).click();
     await expect.element(screen.getByText("imported")).toBeVisible();
 
     const { data: companies } = await listAll(dataProvider, "companies");
-    // 42 employees is not a bucket id; it belongs to "10-49 employees"
-    expect(companies[0].size).toBe(50);
+    // 1200 is not a bucket id; it belongs to "1,000-1,999 students"
+    expect(companies[0].size).toBe(1999);
   });
 
   it("hides a resource the running app does not register", async () => {
