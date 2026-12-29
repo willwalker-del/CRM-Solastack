@@ -1,0 +1,28 @@
+app = "solastack-crm"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Public values (they ship to the browser), not secrets.
+[build.args]
+  VITE_SUPABASE_URL = "https://qhgszmlsimrawnohjymp.supabase.co"
+  VITE_SB_PUBLISHABLE_KEY = "sb_publishable_GXgWXq0JsdRKOuCGKLf85Q_omSrH9yN"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
