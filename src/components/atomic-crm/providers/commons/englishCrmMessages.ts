@@ -523,6 +523,11 @@ export const englishCrmMessages = {
     header: {
       import_data: "Import from JSON",
     },
+    consultants: {
+      title: "Consultants",
+      empty_title: "No consultants found",
+      empty_description: "It seems your consultant list is empty.",
+    },
     search: {
       title: "Search",
       placeholder: "Search contacts, schools, deals, tasks and notes...",

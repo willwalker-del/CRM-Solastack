@@ -6,6 +6,7 @@ import { ThemeModeToggle } from "@/components/admin/theme-mode-toggle";
 import { UserMenu } from "@/components/admin/user-menu";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
+import { ConsultantsPage } from "../consultants/ConsultantsPage";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { ImportPage } from "../misc/ImportPage";
 import { ChangelogPage } from "../misc/ChangelogPage";
@@ -23,6 +24,8 @@ const Header = () => {
     currentPath = "/contacts";
   } else if (matchPath("/companies/*", location.pathname)) {
     currentPath = "/companies";
+  } else if (matchPath(ConsultantsPage.path, location.pathname)) {
+    currentPath = ConsultantsPage.path;
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
   } else if (matchPath("/knowledge_base_files/*", location.pathname)) {
@@ -36,7 +39,7 @@ const Header = () => {
       <nav className="grow">
         <header className="bg-secondary">
           <div className="px-4">
-            <div className="flex justify-between items-center flex-1">
+            <div className="flex justify-between items-center flex-1 gap-2">
               <Link
                 to="/"
                 className="flex items-center gap-2 text-secondary-foreground no-underline"
@@ -51,7 +54,9 @@ const Header = () => {
                   src={lightModeLogo}
                   alt={title}
                 />
-                <h1 className="text-xl font-semibold">{title}</h1>
+                <h1 className="hidden lg:block text-xl font-semibold whitespace-nowrap">
+                  {title}
+                </h1>
               </Link>
               <div>
                 <nav className="flex">
@@ -73,6 +78,11 @@ const Header = () => {
                     })}
                     to="/companies"
                     isActive={currentPath === "/companies"}
+                  />
+                  <NavigationTab
+                    label={translate("crm.consultants.title")}
+                    to={ConsultantsPage.path}
+                    isActive={currentPath === ConsultantsPage.path}
                   />
                   <NavigationTab
                     label={translate("resources.deals.name", {
@@ -123,7 +133,7 @@ const NavigationTab = ({
 }) => (
   <Link
     to={to}
-    className={`px-2 lg:px-4 xl:px-6 py-3 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
+    className={`px-1.5 lg:px-3 xl:px-4 2xl:px-6 py-3 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
       isActive
         ? "text-secondary-foreground border-secondary-foreground"
         : "text-secondary-foreground/70 border-transparent hover:text-secondary-foreground/80"

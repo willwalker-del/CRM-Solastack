@@ -531,6 +531,11 @@ export const frenchCrmMessages = {
     header: {
       import_data: "Importer depuis JSON",
     },
+    consultants: {
+      title: "Consultants",
+      empty_title: "Aucun consultant trouvé",
+      empty_description: "Il semble que votre liste de consultants soit vide.",
+    },
     search: {
       title: "Rechercher",
       placeholder:

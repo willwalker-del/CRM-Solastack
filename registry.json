@@ -892,6 +892,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/consultants/ConsultantsPage.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/companies/sizes.ts",
           "type": "registry:component"
         },
