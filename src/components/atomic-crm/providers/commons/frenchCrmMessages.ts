@@ -500,6 +500,10 @@ export const frenchCrmMessages = {
         "Erreur lors du chargement de la dernière activité",
       latest_notes: "Mes dernières notes",
       latest_notes_added_ago: "ajouté %{timeAgo}",
+      no_status: "Sans statut",
+      open_deals: "Affaires en cours",
+      school_count: "%{smart_count} école |||| %{smart_count} écoles",
+      school_pipeline: "Pipeline des écoles",
       stepper: {
         install: "Installer Atomic CRM",
         progress: "%{step}/3 terminé",
