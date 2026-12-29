@@ -208,6 +208,60 @@ describe("fakerest dataProvider", () => {
     ]);
   });
 
+  describe("school status", () => {
+    const createProvider = () =>
+      createDataProvider({
+        db: {
+          companies: [
+            { id: 1, name: "Alpha", status: "cold", logo: { src: "a.png" } },
+            { id: 2, name: "Beta", status: "cold", logo: { src: "b.png" } },
+          ],
+          contacts: [
+            { id: 1, company_id: 1, status: "warm", avatar: { src: "c.png" } },
+          ],
+        } as unknown as Db,
+        latency: 0,
+        silent: true,
+      });
+    const getStatuses = async (
+      dataProvider: ReturnType<typeof createProvider>,
+    ) => {
+      const { data } = await dataProvider.getMany("companies", { ids: [1, 2] });
+      return data.map((company) => company.status);
+    };
+    const updateContact = async (
+      dataProvider: ReturnType<typeof createProvider>,
+      data: object,
+    ) => {
+      const { data: previousData } = await dataProvider.getOne("contacts", {
+        id: 1,
+      });
+      await dataProvider.update("contacts", { id: 1, data, previousData });
+    };
+
+    it("follows the status set on one of its contacts", async () => {
+      const dataProvider = createProvider();
+      await updateContact(dataProvider, { status: "hot" });
+      expect(await getStatuses(dataProvider)).toEqual(["hot", "cold"]);
+    });
+
+    it("follows the status of a new contact", async () => {
+      const dataProvider = createProvider();
+      await dataProvider.create("contacts", {
+        data: { company_id: 2, status: "live-school", avatar: { src: "d" } },
+      });
+      expect(await getStatuses(dataProvider)).toEqual(["cold", "live-school"]);
+    });
+
+    it("is kept when the contact status is cleared or unchanged", async () => {
+      const dataProvider = createProvider();
+      await updateContact(dataProvider, { status: "warm", title: "Principal" });
+      expect(await getStatuses(dataProvider)).toEqual(["cold", "cold"]);
+      await updateContact(dataProvider, { status: "" });
+      expect(await getStatuses(dataProvider)).toEqual(["cold", "cold"]);
+    });
+  });
+
   describe("company logo", () => {
     const createProvider = () =>
       createDataProvider({

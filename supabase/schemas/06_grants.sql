@@ -39,6 +39,10 @@ revoke all on function public.handle_contact_saved() from public, anon;
 grant all on function public.handle_contact_saved() to authenticated;
 grant all on function public.handle_contact_saved() to service_role;
 
+revoke all on function public.handle_contact_status_changed() from public, anon;
+grant all on function public.handle_contact_status_changed() to authenticated;
+grant all on function public.handle_contact_status_changed() to service_role;
+
 revoke all on function public.handle_new_user() from public, anon, authenticated;
 grant all on function public.handle_new_user() to service_role;
 

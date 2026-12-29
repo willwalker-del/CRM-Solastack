@@ -274,6 +274,25 @@ begin
     return new;
 end;$$;
 
+CREATE OR REPLACE FUNCTION "public"."handle_contact_status_changed"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if coalesce(new.status, '') = '' or new.company_id is null then
+    return new;
+  end if;
+
+  if tg_op = 'UPDATE' and new.status is not distinct from old.status then
+    return new;
+  end if;
+
+  update public.companies set status = new.status
+  where id = new.company_id and status is distinct from new.status;
+  return new;
+end;
+$$;
+
 CREATE OR REPLACE FUNCTION "public"."handle_new_user"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''

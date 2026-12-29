@@ -154,6 +154,7 @@ export const createDataProvider = ({
   let taskUpdateType = TASK_DONE_NOT_CHANGED;
   let companiesToUpdate:
     { increment?: Identifier; decrement?: Identifier } | undefined = undefined;
+  let contactStatusChanged = false;
   const getIdentity = async () =>
     authProvider?.getIdentity?.() ?? defaultAuthProvider.getIdentity?.();
 
@@ -172,6 +173,12 @@ export const createDataProvider = ({
       },
       previousData: company,
     });
+  };
+
+  // Mirror the on_contact_status_changed database trigger
+  const syncCompanyStatus = async ({ company_id, status }: Contact) => {
+    if (company_id == null || !status) return;
+    await updateCompany(company_id, () => ({ status }));
   };
 
   const dataProviderWithCustomMethod: CrmDataProvider = {
@@ -506,11 +513,15 @@ export const createDataProvider = ({
               nb_contacts: (company.nb_contacts ?? 0) + 1,
             }));
           }
+          await syncCompanyStatus(result.data);
 
           return result;
         },
         beforeUpdate: async (params) => {
           const newParams = await processContactAvatar(params);
+          contactStatusChanged =
+            params.data.status !== undefined &&
+            params.data.status !== params.previousData.status;
           if (params.data.company_id != params.previousData.company_id) {
             companiesToUpdate = {};
             if (params.data.company_id != null) {
@@ -536,6 +547,10 @@ export const createDataProvider = ({
               }));
             }
             companiesToUpdate = undefined;
+          }
+          if (contactStatusChanged) {
+            contactStatusChanged = false;
+            await syncCompanyStatus(result.data);
           }
 
           return result;

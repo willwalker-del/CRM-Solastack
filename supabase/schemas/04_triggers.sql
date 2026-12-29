@@ -43,6 +43,11 @@ create or replace trigger "20_contact_saved"
     before insert or update on public.contacts
     for each row execute function public.handle_contact_saved();
 
+-- Give a school the status its contact was just set to
+create or replace trigger on_contact_status_changed
+    after insert or update of status on public.contacts
+    for each row execute function public.handle_contact_status_changed();
+
 -- Update contact.last_seen when a contact note is created
 create or replace trigger on_public_contact_notes_created_or_updated
     after insert on public.contact_notes
