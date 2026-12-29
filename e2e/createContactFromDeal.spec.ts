@@ -45,7 +45,7 @@ test.describe("user creating a contact from the deal form", () => {
     await dealForm
       .getByRole("textbox", { name: "Name" })
       .fill("Big opportunity");
-    await dealForm.getByRole("combobox", { name: "Company" }).click();
+    await dealForm.getByRole("combobox", { name: "School" }).click();
     await page.getByRole("option", { name: "Smith Corp" }).click();
 
     // Grace is not in the contact list yet; contacts is the form's first autocomplete
@@ -62,7 +62,7 @@ test.describe("user creating a contact from the deal form", () => {
     await expect(contactSheet.getByLabel("First name")).toHaveValue("Grace");
     await expect(contactSheet.getByLabel("Last name")).toHaveValue("Hopper");
     await expect(
-      contactSheet.getByRole("combobox", { name: "Company" }),
+      contactSheet.getByRole("combobox", { name: "School" }),
     ).toContainText("Smith Corp");
 
     await contactSheet

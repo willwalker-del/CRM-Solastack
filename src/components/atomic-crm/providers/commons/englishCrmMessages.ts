@@ -1,10 +1,10 @@
 export const englishCrmMessages = {
   resources: {
     companies: {
-      name: "Company |||| Companies",
-      forcedCaseName: "Company",
+      name: "School |||| Schools",
+      forcedCaseName: "School",
       fields: {
-        name: "Company name",
+        name: "School name",
         website: "Website",
         linkedin_url: "LinkedIn URL",
         phone_number: "Phone number",
@@ -24,11 +24,11 @@ export const englishCrmMessages = {
         sales_id: "Account manager",
       },
       empty: {
-        description: "It seems your company list is empty.",
-        title: "No companies found",
+        description: "It seems your school list is empty.",
+        title: "No schools found",
       },
       import: {
-        title: "Import companies",
+        title: "Import schools",
       },
       field_categories: {
         contact: "Contact details",
@@ -37,10 +37,10 @@ export const englishCrmMessages = {
         context: "Context",
       },
       action: {
-        create: "Create Company",
-        edit: "Edit company",
-        new: "New Company",
-        show: "Show company",
+        create: "Create School",
+        edit: "Edit school",
+        new: "New School",
+        show: "Show school",
       },
       added_on: "Added on %{date}",
       followed_by: "Followed by %{name}",
@@ -56,9 +56,9 @@ export const englishCrmMessages = {
         two_hundred_fifty_or_more_employees: "250 or more employees",
       },
       autocomplete: {
-        create_error: "An error occurred while creating the company",
+        create_error: "An error occurred while creating the school",
         create_item: "Create %{item}",
-        create_label: "Start typing to create a new company",
+        create_label: "Start typing to create a new school",
       },
     },
     contacts: {
@@ -76,7 +76,7 @@ export const englishCrmMessages = {
         last_name: "Last name",
         last_seen: "Last seen",
         title: "Title",
-        company_id: "Company",
+        company_id: "School",
         email_jsonb: "Email addresses",
         email: "Email",
         phone_jsonb: "Phone numbers",
@@ -170,7 +170,7 @@ export const englishCrmMessages = {
         before_this_month: "Before this month",
         before_this_week: "Before this week",
         managed_by_me: "Managed by me",
-        search: "Search name, company...",
+        search: "Search name, school...",
         this_week: "This week",
         today: "Today",
         tags: "Tags",
@@ -188,7 +188,7 @@ export const englishCrmMessages = {
       fields: {
         name: "Name",
         description: "Description",
-        company_id: "Company",
+        company_id: "School",
         contact_ids: "Contacts",
         categories: "Categories",
         amount: "Budget",
@@ -414,8 +414,8 @@ export const englishCrmMessages = {
       title: "Changelog",
     },
     activity: {
-      added_company: "%{name} added company",
-      you_added_company: "You added company",
+      added_company: "%{name} added school",
+      you_added_company: "You added school",
       added_contact: "%{name} added",
       you_added_contact: "You added",
       added_note: "%{name} added a note about",
@@ -467,7 +467,7 @@ export const englishCrmMessages = {
     },
     search: {
       title: "Search",
-      placeholder: "Search contacts, companies, deals, tasks and notes...",
+      placeholder: "Search contacts, schools, deals, tasks and notes...",
       hint: "Type at least %{min} characters to search",
       recent_contacts: "Recently viewed",
       empty: "No result found",
@@ -476,7 +476,7 @@ export const englishCrmMessages = {
       show_more: "Show more",
       groups: {
         contacts: "Contacts",
-        companies: "Companies",
+        companies: "Schools",
         deals: "Deals",
         tasks: "Tasks",
         contact_notes: "Contact notes",
@@ -500,7 +500,7 @@ export const englishCrmMessages = {
       },
       idle: {
         description_1:
-          "You can import sales, companies, contacts, companies, notes, and tasks.",
+          "You can import sales, schools, contacts, notes, and tasks.",
         description_2:
           "Data must be in a JSON file matching the following sample:",
       },

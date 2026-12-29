@@ -3,10 +3,10 @@ import type { CrmMessages } from "./englishCrmMessages";
 export const frenchCrmMessages = {
   resources: {
     companies: {
-      name: "Entreprise |||| Entreprises",
-      forcedCaseName: "Entreprise",
+      name: "École |||| Écoles",
+      forcedCaseName: "École",
       fields: {
-        name: "Nom de l'entreprise",
+        name: "Nom de l'école",
         website: "Site web",
         linkedin_url: "LinkedIn",
         phone_number: "Numéro de téléphone",
@@ -26,11 +26,11 @@ export const frenchCrmMessages = {
         sales_id: "Responsable de compte",
       },
       empty: {
-        description: "Il semble que la liste de vos entreprises soit vide.",
-        title: "Aucune entreprise trouvée",
+        description: "Il semble que la liste de vos écoles soit vide.",
+        title: "Aucune école trouvée",
       },
       import: {
-        title: "Importer des entreprises",
+        title: "Importer des écoles",
       },
       field_categories: {
         contact: "Coordonnées",
@@ -39,10 +39,10 @@ export const frenchCrmMessages = {
         context: "Contexte",
       },
       action: {
-        create: "Créer une entreprise",
-        edit: "Modifier l'entreprise",
-        new: "Nouvelle entreprise",
-        show: "Afficher l'entreprise",
+        create: "Créer une école",
+        edit: "Modifier l'école",
+        new: "Nouvelle école",
+        show: "Afficher l'école",
       },
       added_on: "Ajoutée le %{date}",
       followed_by: "Suivie par %{name}",
@@ -59,9 +59,9 @@ export const frenchCrmMessages = {
       },
       autocomplete: {
         create_error:
-          "Une erreur s'est produite lors de la création de l'entreprise",
+          "Une erreur s'est produite lors de la création de l'école",
         create_item: "Créer %{item}",
-        create_label: "Commencez à taper pour créer une nouvelle entreprise",
+        create_label: "Commencez à taper pour créer une nouvelle école",
       },
     },
     contacts: {
@@ -79,7 +79,7 @@ export const frenchCrmMessages = {
         last_name: "Nom",
         last_seen: "Dernière activité",
         title: "Titre",
-        company_id: "Entreprise",
+        company_id: "École",
         email_jsonb: "Adresses e-mail",
         email: "E-mail",
         phone_jsonb: "Numéros de téléphone",
@@ -174,7 +174,7 @@ export const frenchCrmMessages = {
         before_this_month: "Avant ce mois-ci",
         before_this_week: "Avant cette semaine",
         managed_by_me: "Géré par moi",
-        search: "Rechercher nom, entreprise...",
+        search: "Rechercher nom, école...",
         this_week: "Cette semaine",
         today: "Aujourd'hui",
         tags: "Étiquettes",
@@ -192,7 +192,7 @@ export const frenchCrmMessages = {
       fields: {
         name: "Nom",
         description: "Description",
-        company_id: "Entreprise",
+        company_id: "École",
         contact_ids: "Contacts",
         categories: "Catégories",
         amount: "Budget",
@@ -419,8 +419,8 @@ export const frenchCrmMessages = {
       title: "Notes de version",
     },
     activity: {
-      added_company: "%{name} a ajouté l'entreprise",
-      you_added_company: "Vous avez ajouté l'entreprise",
+      added_company: "%{name} a ajouté l'école",
+      you_added_company: "Vous avez ajouté l'école",
       added_contact: "%{name} a ajouté le contact",
       you_added_contact: "Vous avez ajouté le contact",
       added_note: "%{name} a ajouté une note sur",
@@ -475,7 +475,7 @@ export const frenchCrmMessages = {
     search: {
       title: "Rechercher",
       placeholder:
-        "Rechercher un contact, une entreprise, une affaire, une tâche, une note...",
+        "Rechercher un contact, une école, une affaire, une tâche, une note...",
       hint: "Saisissez au moins %{min} caractères pour lancer la recherche",
       recent_contacts: "Consultés récemment",
       empty: "Aucun résultat",
@@ -485,7 +485,7 @@ export const frenchCrmMessages = {
       show_more: "Afficher plus",
       groups: {
         contacts: "Contacts",
-        companies: "Entreprises",
+        companies: "Écoles",
         deals: "Affaires",
         tasks: "Tâches",
         contact_notes: "Notes de contact",
@@ -510,7 +510,7 @@ export const frenchCrmMessages = {
       },
       idle: {
         description_1:
-          "Vous pouvez importer des ventes, des entreprises, des contacts, des entreprises, des notes et des tâches.",
+          "Vous pouvez importer des ventes, des écoles, des contacts, des notes et des tâches.",
         description_2:
           "Les données doivent se trouver dans un fichier JSON correspondant à l'exemple suivant :",
       },

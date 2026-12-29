@@ -75,7 +75,7 @@ export const getOrCreateCompanyFromDomain = async ({
         })),
       );
       warnings.push(
-        `When this email arrived, it matched ${matchingCompanies.length} companies. The new contact was linked to ${linkList("companies", [{ id: existingCompany.id, label: existingCompany.name }])}. Other matches: ${others}. You can change the company by editing the contact.`,
+        `When this email arrived, it matched ${matchingCompanies.length} schools. The new contact was linked to ${linkList("companies", [{ id: existingCompany.id, label: existingCompany.name }])}. Other matches: ${others}. You can change the school by editing the contact.`,
       );
     }
     return existingCompany;

@@ -67,7 +67,7 @@ const CompanyDisplayInputs = () => {
         validate={required()}
         helperText={false}
         placeholder={translate("resources.companies.fields.name", {
-          _: "Company name",
+          _: "School name",
         })}
       />
     </div>
