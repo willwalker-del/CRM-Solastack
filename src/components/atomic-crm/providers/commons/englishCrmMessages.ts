@@ -13,6 +13,7 @@ export const englishCrmMessages = {
         revenue: "Revenue",
         sector: "Sector",
         status: "Status",
+        location: "Location",
         size: "School size",
         tax_identifier: "Tax Identifier",
         address: "Address",

@@ -242,6 +242,30 @@ export const createDataProvider = ({
           total: all.length,
         };
       }
+      if (resource === "companies" && params.sort?.field === "location") {
+        // Mirror the Supabase provider: by state, then city, unset last.
+        const { data: all } = await baseDataProvider.getList<Company>(
+          resource,
+          {
+            ...params,
+            sort: { field: "id", order: "ASC" },
+            pagination: { page: 1, perPage: 100000 },
+          },
+        );
+        const direction = params.sort.order === "DESC" ? -1 : 1;
+        const compare = (a?: string | null, b?: string | null) =>
+          a && b ? a.localeCompare(b) * direction : Number(!a) - Number(!b);
+        const sorted = [...all].sort(
+          (a, b) =>
+            compare(a.state_abbr, b.state_abbr) || compare(a.city, b.city),
+        );
+        const { page, perPage } = params.pagination;
+        const start = (page - 1) * perPage;
+        return {
+          data: sorted.slice(start, start + perPage),
+          total: all.length,
+        };
+      }
       return baseDataProvider.getList(resource, params);
     },
     unarchiveDeal: async (deal: Deal) => {

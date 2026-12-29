@@ -44,6 +44,35 @@ describe("globalSearch", () => {
   });
 });
 
+describe("schools list", () => {
+  it.each([
+    ["ASC", "state_abbr.asc,city.asc"],
+    ["DESC", "state_abbr.desc.nullslast,city.desc.nullslast"],
+  ] as const)("sorts by state then city (%s)", async (order, expected) => {
+    const fetchMock = vi.fn(
+      async (_url: string) =>
+        new Response("[]", {
+          headers: {
+            "Content-Type": "application/json",
+            "Content-Range": "*/0",
+          },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      await getDataProvider().getList("companies", {
+        sort: { field: "location", order },
+        pagination: { page: 1, perPage: 25 },
+        filter: {},
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    const url = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(url.searchParams.get("order")).toBe(expected);
+  });
+});
+
 describe("contact avatar", () => {
   const fetchMock = vi.fn();
 

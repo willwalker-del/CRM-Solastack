@@ -6,6 +6,7 @@ import {
   type GetListParams,
   type Identifier,
   type ResourceCallbacks,
+  type SortPayload,
 } from "ra-core";
 import type {
   ContactNote,
@@ -68,6 +69,22 @@ const processContactAvatar = async <T extends { data: any }>(
   return params;
 };
 
+const getCompanySort = (sort: SortPayload): SortPayload => {
+  switch (sort.field) {
+    case "status":
+      // Sort statuses in their configured order, not alphabetically.
+      return { ...sort, field: "status_rank" };
+    case "location": {
+      // By state, then city. The provider appends the direction to the last
+      // column only, so the first one carries its own.
+      const direction = sort.order === "DESC" ? "desc.nullslast" : "asc";
+      return { ...sort, field: `state_abbr.${direction},city` };
+    }
+    default:
+      return sort;
+  }
+};
+
 const getDataProviderWithCustomMethods = () => {
   const baseDataProvider = getBaseDataProvider();
 
@@ -75,11 +92,9 @@ const getDataProviderWithCustomMethods = () => {
     ...baseDataProvider,
     async getList(resource: string, params: GetListParams) {
       if (resource === "companies") {
-        // Sort statuses in their configured order, not alphabetically.
-        const listParams =
-          params.sort?.field === "status"
-            ? { ...params, sort: { ...params.sort, field: "status_rank" } }
-            : params;
+        const listParams = params.sort
+          ? { ...params, sort: getCompanySort(params.sort) }
+          : params;
         const { data, ...rest } = await baseDataProvider.getList(
           "companies_summary",
           listParams,

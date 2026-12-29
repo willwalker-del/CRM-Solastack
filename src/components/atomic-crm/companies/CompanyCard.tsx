@@ -1,4 +1,4 @@
-import { Handshake } from "lucide-react";
+import { Handshake, MapPin } from "lucide-react";
 import { Link } from "react-router";
 import {
   useCreatePath,
@@ -24,6 +24,7 @@ export const CompanyCard = (props: { record?: Company }) => {
   const sector = companySectors.find((s) => s.value === record.sector);
   const sectorLabel = sector?.label;
   const status = noteStatuses.find((s) => s.value === record.status);
+  const location = [record.city, record.state_abbr].filter(Boolean).join(", ");
 
   return (
     <Link
@@ -40,14 +41,24 @@ export const CompanyCard = (props: { record?: Company }) => {
           <div className="text-center mt-1">
             <h6 className="text-sm font-medium">{record.name}</h6>
             <p className="text-xs text-muted-foreground">{sectorLabel}</p>
-            {status && (
-              <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-medium">
-                <span
-                  className="inline-block w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: status.color }}
-                />
-                {status.label}
-              </p>
+            {(status || location) && (
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
+                {status && (
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <span
+                      className="inline-block w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: status.color }}
+                    />
+                    {status.label}
+                  </span>
+                )}
+                {location && (
+                  <span className="flex items-center gap-1 text-muted-foreground">
+                    <MapPin className="w-3 h-3 shrink-0" aria-hidden />
+                    {location}
+                  </span>
+                )}
+              </div>
             )}
           </div>
         </div>

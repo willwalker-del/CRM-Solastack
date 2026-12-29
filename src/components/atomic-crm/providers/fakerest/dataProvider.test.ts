@@ -30,6 +30,42 @@ describe("fakerest dataProvider", () => {
     expect(contacts.map((c) => c.last_seen)).toEqual([lastSeen, lastSeen]);
   });
 
+  it("sorts schools by state then city, those without a location last", async () => {
+    const dataProvider = createDataProvider({
+      db: {
+        companies: [
+          { id: 1, name: "Nowhere" },
+          { id: 2, name: "Dallas", city: "Dallas", state_abbr: "TX" },
+          { id: 3, name: "Fresno", city: "Fresno", state_abbr: "CA" },
+          { id: 4, name: "Austin", city: "Austin", state_abbr: "TX" },
+        ],
+      } as unknown as Db,
+      latency: 0,
+      silent: true,
+    });
+    const names = async (order: "ASC" | "DESC") => {
+      const { data } = await dataProvider.getList("companies", {
+        sort: { field: "location", order },
+        pagination: { page: 1, perPage: 10 },
+        filter: {},
+      });
+      return data.map((company) => company.name);
+    };
+
+    expect(await names("ASC")).toEqual([
+      "Fresno",
+      "Austin",
+      "Dallas",
+      "Nowhere",
+    ]);
+    expect(await names("DESC")).toEqual([
+      "Dallas",
+      "Austin",
+      "Fresno",
+      "Nowhere",
+    ]);
+  });
+
   it("ignores unknown ids when getting many tags", async () => {
     const dataProvider = createDataProvider({
       db: { tags: [{ id: 2, name: "lead", color: "#000" }] } as unknown as Db,
