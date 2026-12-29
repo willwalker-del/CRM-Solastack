@@ -19,12 +19,12 @@ describe("AutocompleteCompanyInput", () => {
       >
         <Form record={{ company_id: 1 }}>
           <ReferenceInput source="company_id" reference="companies">
-            <AutocompleteCompanyInput label="Company" />
+            <AutocompleteCompanyInput label="School" />
           </ReferenceInput>
         </Form>
       </StoryWrapper>,
     );
-    const combobox = screen.getByRole("combobox", { name: "Company" });
+    const combobox = screen.getByRole("combobox", { name: "School" });
     await expect.element(combobox).toHaveTextContent("Acme");
 
     // Act
@@ -35,7 +35,7 @@ describe("AutocompleteCompanyInput", () => {
     // Assert: the error is reported and the create sentinel was not stored
     // in place of the selected company.
     await expect
-      .element(screen.getByText("An error occurred while creating the company"))
+      .element(screen.getByText("An error occurred while creating the school"))
       .toBeVisible();
     await expect.element(combobox).toHaveTextContent("Acme");
   });

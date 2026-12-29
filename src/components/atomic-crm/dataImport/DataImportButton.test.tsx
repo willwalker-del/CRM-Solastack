@@ -99,7 +99,7 @@ describe("DataImportButton", () => {
 
   it.each([
     ["contacts", "Import contacts"],
-    ["companies", "Import companies"],
+    ["companies", "Import schools"],
     ["deals", "Import deals"],
   ] as const)(
     "imports %s from a dialog with no resource to pick",

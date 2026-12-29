@@ -150,7 +150,7 @@ describe("addNoteToContact", () => {
 
       expect(result).toEqual({ id: 3 });
       expect(warnings).toEqual([
-        "When this email arrived, it matched 2 companies. The new contact was linked to [#3](#/companies/3/show). Other matches: [#8](#/companies/8/show). You can change the company by editing the contact.",
+        "When this email arrived, it matched 2 schools. The new contact was linked to [#3](#/companies/3/show). Other matches: [#8](#/companies/8/show). You can change the school by editing the contact.",
       ]);
       expect(mockFrom).toHaveBeenCalledTimes(3);
     });
