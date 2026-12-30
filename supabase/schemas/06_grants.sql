@@ -146,6 +146,9 @@ grant all on table public.knowledge_base_files to service_role;
 grant all on table public.consultants to authenticated;
 grant all on table public.consultants to service_role;
 
+grant all on table public.company_outreach to authenticated;
+grant all on table public.company_outreach to service_role;
+
 revoke all on table public.user_invitations from anon, authenticated;
 grant all on table public.user_invitations to service_role;
 
@@ -190,6 +193,9 @@ grant all on sequence public.knowledge_base_files_id_seq to service_role;
 
 grant all on sequence public.consultants_id_seq to authenticated;
 grant all on sequence public.consultants_id_seq to service_role;
+
+grant all on sequence public.company_outreach_id_seq to authenticated;
+grant all on sequence public.company_outreach_id_seq to service_role;
 
 grant all on sequence public.sales_id_seq to authenticated;
 grant all on sequence public.sales_id_seq to service_role;

@@ -18,6 +18,7 @@ import { formatLocalizedDate } from "../misc/RelativeDate";
 import { AsideSection } from "../misc/AsideSection";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company, Contact } from "../types";
+import { CompanyOutreach } from "./CompanyOutreach";
 import { CompanyStatusSelector } from "./CompanyInputs";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
 import { sizes } from "./sizes";
@@ -51,6 +52,8 @@ export const CompanyAside = ({ link = "edit" }: CompanyAsideProps) => {
       <CompanyInfo record={record} />
 
       <NextActionInfo record={record} />
+
+      <CompanyOutreach />
 
       <AddressInfo record={record} />
 

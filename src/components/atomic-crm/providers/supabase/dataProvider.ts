@@ -42,6 +42,21 @@ import {
   stripNextActionFields,
   type CompanyNextAction,
 } from "./companyNextActions";
+import {
+  createCompanyOutreach,
+  deleteCompanyOutreach,
+  groupOutreachByCompany,
+  listCompanyOutreach,
+} from "./companyOutreach";
+import {
+  attachOutreachToCompanies,
+  companyMatchesOutreach,
+  hasOutreachFilter,
+  paginateRecords,
+  sortCompaniesByLastOutreach,
+  splitOutreachFilters,
+  type CompanyOutreachInput,
+} from "../../companies/outreach";
 
 let pendingCompanyNextAction: CompanyNextAction | null = null;
 
@@ -81,6 +96,64 @@ const processContactAvatar = async <T extends { data: any }>(
   return params;
 };
 
+const mergeCompaniesOutreach = async <T extends { id: Identifier }>(
+  records: T[],
+) => {
+  const grouped = groupOutreachByCompany(await listCompanyOutreach());
+  return attachOutreachToCompanies(records, grouped);
+};
+
+const mergeCompanyOutreach = async <T extends { id: Identifier }>(
+  record: T,
+) => {
+  const grouped = groupOutreachByCompany(await listCompanyOutreach(record.id));
+  return attachOutreachToCompanies([record], grouped)[0];
+};
+
+const listCompaniesWithOutreach = async (
+  baseDataProvider: DataProvider,
+  params: GetListParams,
+) => {
+  const { rest, outreach } = splitOutreachFilters(
+    (params.filter ?? {}) as Record<string, unknown>,
+  );
+  const outreachSort = params.sort?.field === "last_outreach_at";
+  const needsFullScan = hasOutreachFilter(outreach) || outreachSort;
+  const listParams = {
+    ...params,
+    filter: rest,
+    sort:
+      params.sort && !outreachSort
+        ? getCompanySort(params.sort)
+        : outreachSort
+          ? { field: "name", order: "ASC" as const }
+          : params.sort,
+    pagination: needsFullScan ? { page: 1, perPage: 10000 } : params.pagination,
+  };
+  const { data, ...restResult } = await baseDataProvider.getList(
+    "companies_summary",
+    listParams,
+  );
+  const records = await mergeCompaniesOutreach(
+    await mergeCompanyNextActions(
+      data.map(({ status_rank: _, ...record }: any) => record),
+    ),
+  );
+  if (!needsFullScan) {
+    return { ...restResult, data: records };
+  }
+  const filtered = records.filter((record) =>
+    companyMatchesOutreach(record.outreach, outreach),
+  );
+  const sorted = outreachSort
+    ? sortCompaniesByLastOutreach(filtered, params.sort?.order ?? "DESC")
+    : filtered;
+  return {
+    data: paginateRecords(sorted, params.pagination),
+    total: sorted.length,
+  };
+};
+
 const getCompanySort = (sort: SortPayload): SortPayload => {
   switch (sort.field) {
     case "status":
@@ -104,6 +177,9 @@ const getDataProviderWithCustomMethods = () => {
     ...baseDataProvider,
     async getList(resource: string, params: GetListParams) {
       if (resource === "companies" || resource === "consultants") {
+        if (resource === "companies") {
+          return listCompaniesWithOutreach(baseDataProvider, params);
+        }
         const listParams = params.sort
           ? { ...params, sort: getCompanySort(params.sort) }
           : params;
@@ -116,10 +192,7 @@ const getDataProviderWithCustomMethods = () => {
         );
         return {
           ...rest,
-          data:
-            resource === "companies"
-              ? await mergeCompanyNextActions(records)
-              : records,
+          data: records,
         };
       }
       if (resource === "contacts") {
@@ -155,7 +228,7 @@ const getDataProviderWithCustomMethods = () => {
         return {
           data:
             resource === "companies"
-              ? await mergeCompanyNextAction(record)
+              ? await mergeCompanyOutreach(await mergeCompanyNextAction(record))
               : record,
         };
       }
@@ -170,7 +243,9 @@ const getDataProviderWithCustomMethods = () => {
       if (resource !== "companies") return result;
       return {
         ...result,
-        data: await mergeCompanyNextActions(result.data),
+        data: await mergeCompaniesOutreach(
+          await mergeCompanyNextActions(result.data),
+        ),
       };
     },
 
@@ -434,6 +509,15 @@ const getDataProviderWithCustomMethods = () => {
       });
       return data.config as ConfigurationContextValue;
     },
+    async getCompanyOutreach(companyId: Identifier) {
+      return listCompanyOutreach(companyId);
+    },
+    async createCompanyOutreach(input: CompanyOutreachInput) {
+      return createCompanyOutreach(input);
+    },
+    async deleteCompanyOutreach(id: Identifier) {
+      await deleteCompanyOutreach(id);
+    },
   } satisfies DataProvider;
 };
 
@@ -482,6 +566,9 @@ const lifeCycleCallbacks: ResourceCallbacks[] = [
           !config.companyNextActions
         ) {
           config.companyNextActions = previous.config.companyNextActions;
+        }
+        if (previous?.config?.companyOutreach && !config.companyOutreach) {
+          config.companyOutreach = previous.config.companyOutreach;
         }
       }
       return params;

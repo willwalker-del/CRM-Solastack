@@ -1,3 +1,4 @@
+import type { CompanyOutreach } from "../../../companies/outreach";
 import type {
   Company,
   Consultant,
@@ -15,6 +16,7 @@ import type { ConfigurationContextValue } from "../../../root/ConfigurationConte
 export interface Db {
   companies: Company[];
   consultants: Consultant[];
+  company_outreach: CompanyOutreach[];
   contacts: Contact[];
   contact_notes: ContactNote[];
   deals: Deal[];

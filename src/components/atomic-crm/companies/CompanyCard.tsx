@@ -1,4 +1,4 @@
-import { Handshake, MapPin } from "lucide-react";
+import { Handshake, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router";
 import {
   useCreatePath,
@@ -13,6 +13,7 @@ import { Avatar as ContactAvatar } from "../contacts/Avatar";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company } from "../types";
 import { CompanyAvatar } from "./CompanyAvatar";
+import { outreachPersonName } from "./outreach";
 
 export const CompanyCard = (props: { record?: Company }) => {
   const createPath = useCreatePath();
@@ -59,6 +60,16 @@ export const CompanyCard = (props: { record?: Company }) => {
                   </span>
                 )}
               </div>
+            )}
+            {record.last_outreach_by && (
+              <p className="mt-1 flex items-center justify-center gap-1 text-xs text-muted-foreground">
+                {record.last_outreach_method === "phone" ? (
+                  <Phone className="w-3 h-3 shrink-0" aria-hidden />
+                ) : (
+                  <Mail className="w-3 h-3 shrink-0" aria-hidden />
+                )}
+                {outreachPersonName(record.last_outreach_by)}
+              </p>
             )}
           </div>
         </div>

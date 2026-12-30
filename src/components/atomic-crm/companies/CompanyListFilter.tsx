@@ -1,4 +1,4 @@
-import { Building, TrendingUp, Truck, Users } from "lucide-react";
+import { Building, Mail, TrendingUp, Truck, Users } from "lucide-react";
 import { FilterLiveForm, useGetIdentity, useTranslate } from "ra-core";
 import { ToggleFilterButton } from "@/components/admin/toggle-filter-button";
 import { SearchInput } from "@/components/admin/search-input";
@@ -8,6 +8,7 @@ import { Status } from "../misc/Status";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { AccountManagerFilter } from "../sales/AccountManagerInput";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
+import { OUTREACH_TEAM } from "./outreach";
 import { sizes } from "./sizes";
 
 export const CompanyListFilter = () => {
@@ -68,6 +69,48 @@ export const CompanyListFilter = () => {
             value={{ sector: sector.value }}
           />
         ))}
+      </FilterCategory>
+
+      <FilterCategory
+        icon={<Mail className="h-4 w-4" />}
+        label="resources.companies.fields.outreach"
+      >
+        <ToggleFilterButton
+          className="w-full justify-between"
+          label={translate("resources.companies.outreach.contacted", {
+            _: "Contacted",
+          })}
+          value={{ outreach_contacted: "yes" }}
+        />
+        <ToggleFilterButton
+          className="w-full justify-between"
+          label={translate("resources.companies.outreach.not_contacted", {
+            _: "Not contacted",
+          })}
+          value={{ outreach_contacted: "no" }}
+        />
+        {OUTREACH_TEAM.map((person) => (
+          <ToggleFilterButton
+            className="w-full justify-between"
+            key={person.key}
+            label={person.name}
+            value={{ outreach_by: person.key }}
+          />
+        ))}
+        <ToggleFilterButton
+          className="w-full justify-between"
+          label={translate("resources.companies.outreach.email", {
+            _: "Email",
+          })}
+          value={{ outreach_method: "email" }}
+        />
+        <ToggleFilterButton
+          className="w-full justify-between"
+          label={translate("resources.companies.outreach.phone", {
+            _: "Phone call",
+          })}
+          value={{ outreach_method: "phone" }}
+        />
       </FilterCategory>
 
       <FilterCategory

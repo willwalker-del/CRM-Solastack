@@ -43,6 +43,15 @@ import {
 import generateData from "./dataGenerator";
 import type { Db } from "./dataGenerator/types";
 import { withSupabaseFilterAdapter } from "./internal/supabaseAdapter";
+import {
+  attachOutreachToCompanies,
+  companyMatchesOutreach,
+  paginateRecords,
+  sortCompaniesByLastOutreach,
+  splitOutreachFilters,
+  type CompanyOutreach,
+  type CompanyOutreachInput,
+} from "../../companies/outreach";
 
 const TASK_MARKED_AS_DONE = "TASK_MARKED_AS_DONE";
 const TASK_MARKED_AS_UNDONE = "TASK_MARKED_AS_UNDONE";
@@ -194,6 +203,13 @@ export const createDataProvider = ({
 
   const dataProviderWithCustomMethod: CrmDataProvider = {
     ...baseDataProvider,
+    async getOne(resource: string, params: any) {
+      const result = await baseDataProvider.getOne(resource, params);
+      if (resource !== "companies") return result;
+      return {
+        data: attachFakeOutreach([result.data], db)[0],
+      };
+    },
     async getMany(resource: string, params: any) {
       if (resource === "tags" || resource === "contacts") {
         // like PostgREST, ignore unknown ids (a deleted tag may still be in cached contacts,
@@ -208,6 +224,9 @@ export const createDataProvider = ({
       return baseDataProvider.getMany(resource, params);
     },
     async getList(resource: string, params: any) {
+      if (resource === "companies") {
+        return listFakeCompaniesWithOutreach(baseDataProvider, db, params);
+      }
       if (resource === "activity_log") {
         const { filter = {}, pagination } = params;
         const all = await getActivityLog(
@@ -442,6 +461,30 @@ export const createDataProvider = ({
         previousData: prev,
       });
       return config;
+    },
+    getCompanyOutreach: async (companyId: Identifier) =>
+      (db.company_outreach ?? [])
+        .filter((entry) => String(entry.company_id) === String(companyId))
+        .sort(
+          (a, b) =>
+            new Date(b.reached_out_at).valueOf() -
+            new Date(a.reached_out_at).valueOf(),
+        ),
+    createCompanyOutreach: async (input: CompanyOutreachInput) => {
+      const entry: CompanyOutreach = {
+        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        company_id: input.company_id,
+        reached_out_by: input.reached_out_by,
+        method: input.method,
+        reached_out_at: input.reached_out_at ?? new Date().toISOString(),
+      };
+      db.company_outreach = [...(db.company_outreach ?? []), entry];
+      return entry;
+    },
+    deleteCompanyOutreach: async (id: Identifier) => {
+      db.company_outreach = (db.company_outreach ?? []).filter(
+        (entry) => String(entry.id) !== String(id),
+      );
     },
   };
 
@@ -823,6 +866,85 @@ export const createDataProvider = ({
   ) as CrmDataProvider;
 
   return dataProvider;
+};
+
+const groupFakeOutreach = (db: Db) => {
+  const grouped: Record<string, CompanyOutreach[]> = {};
+  for (const entry of db.company_outreach ?? []) {
+    const key = String(entry.company_id);
+    grouped[key] = grouped[key] ? [...grouped[key], entry] : [entry];
+  }
+  return grouped;
+};
+
+const attachFakeOutreach = <T extends { id: Identifier }>(
+  records: T[],
+  db: Db,
+) => attachOutreachToCompanies(records, groupFakeOutreach(db));
+
+const listFakeCompaniesWithOutreach = async (
+  baseDataProvider: DataProvider,
+  db: Db,
+  params: any,
+) => {
+  const { rest, outreach } = splitOutreachFilters(params.filter ?? {});
+  const { data: configuration } = await baseDataProvider.getOne(
+    "configuration",
+    { id: 1 },
+  );
+  const statuses: { value: string }[] =
+    configuration?.config?.noteStatuses ?? defaultNoteStatuses;
+  const { data: all } = await baseDataProvider.getList<Company>("companies", {
+    ...params,
+    filter: rest,
+    sort:
+      params.sort?.field === "status" ||
+      params.sort?.field === "location" ||
+      params.sort?.field === "last_outreach_at"
+        ? { field: "id", order: "ASC" }
+        : params.sort,
+    pagination: { page: 1, perPage: 100000 },
+  });
+  let records = attachFakeOutreach(all, db).filter((record) =>
+    companyMatchesOutreach(record.outreach, outreach),
+  );
+  const direction = params.sort?.order === "DESC" ? -1 : 1;
+  if (params.sort?.field === "status") {
+    const rank = (company: Company) =>
+      statuses.findIndex((status) => status.value === company.status);
+    records = [...records].sort((a, b) => {
+      const [rankA, rankB] = [rank(a), rank(b)];
+      if (rankA === -1 || rankB === -1) {
+        return Number(rankA === -1) - Number(rankB === -1);
+      }
+      return (rankA - rankB) * direction;
+    });
+  } else if (params.sort?.field === "location") {
+    const compare = (a?: string | null, b?: string | null) =>
+      a && b ? a.localeCompare(b) * direction : Number(!a) - Number(!b);
+    records = [...records].sort(
+      (a, b) => compare(a.state_abbr, b.state_abbr) || compare(a.city, b.city),
+    );
+  } else if (params.sort?.field === "last_outreach_at") {
+    records = sortCompaniesByLastOutreach(records, params.sort.order ?? "DESC");
+  } else if (params.sort?.field) {
+    const field = params.sort.field as keyof Company;
+    records = [...records].sort((a, b) => {
+      const aValue = a[field];
+      const bValue = b[field];
+      if (aValue == null && bValue == null) return 0;
+      if (aValue == null) return 1;
+      if (bValue == null) return -1;
+      if (typeof aValue === "string" && typeof bValue === "string") {
+        return aValue.localeCompare(bValue) * direction;
+      }
+      return ((aValue as number) - (bValue as number)) * direction;
+    });
+  }
+  return {
+    data: paginateRecords(records, params.pagination),
+    total: records.length,
+  };
 };
 
 export const dataProvider = createDataProvider();

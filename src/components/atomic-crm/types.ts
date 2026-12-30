@@ -2,6 +2,7 @@ import type { Identifier, RaRecord } from "ra-core";
 import type { ComponentType } from "react";
 
 import type { FileCategory } from "./knowledgeBase/fileTypes";
+import type { CompanyOutreach } from "./companies/outreach";
 import type {
   COMPANY_CREATED,
   CONTACT_CREATED,
@@ -78,6 +79,10 @@ export type Company = {
   current_software?: string | null;
   next_step?: string | null;
   next_step_due_date?: string | null;
+  last_outreach_at?: string | null;
+  last_outreach_by?: string | null;
+  last_outreach_method?: "email" | "phone" | null;
+  outreach?: CompanyOutreach[];
 } & Pick<RaRecord, "id">;
 
 export type Consultant = {

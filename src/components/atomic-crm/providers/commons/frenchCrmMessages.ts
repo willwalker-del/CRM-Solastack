@@ -30,6 +30,8 @@ export const frenchCrmMessages = {
         current_software: "Logiciel actuel",
         next_step: "Prochaine étape",
         next_step_due_date: "Date d'échéance",
+        outreach: "Prise de contact",
+        last_outreach_at: "Dernière prise de contact",
       },
       empty: {
         description: "Il semble que la liste de vos écoles soit vide.",
@@ -44,11 +46,33 @@ export const frenchCrmMessages = {
         address: "Adresse",
         context: "Contexte",
         next_action: "Prochaine action",
+        outreach: "Prise de contact",
       },
       next_action: {
         empty: "Aucune prochaine action. Modifiez l'école pour en ajouter une.",
         save_first:
           "Enregistrez d'abord l'école, puis choisissez un contact principal.",
+      },
+      outreach: {
+        empty:
+          "Personne dans l'équipe n'a encore enregistré de prise de contact avec cette école.",
+        loading: "Chargement des prises de contact…",
+        who: "Qui a pris contact",
+        method: "Moyen",
+        date: "Date",
+        email: "E-mail",
+        phone: "Appel téléphonique",
+        log: "Enregistrer la prise de contact",
+        saved: "Prise de contact enregistrée",
+        save_error: "Impossible d'enregistrer la prise de contact",
+        deleted: "Prise de contact supprimée",
+        delete: "Supprimer la prise de contact",
+        delete_error: "Impossible de supprimer la prise de contact",
+        load_error: "Impossible de charger les prises de contact",
+        contacted: "Contactée",
+        not_contacted: "Non contactée",
+        pick_person: "Choisir une personne",
+        pick_method: "Choisir e-mail ou téléphone",
       },
       action: {
         create: "Créer une école",

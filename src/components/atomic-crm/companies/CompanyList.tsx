@@ -49,7 +49,14 @@ const CompanyListActions = () => {
   return (
     <TopToolbar>
       <SortButton
-        fields={["name", "status", "location", "created_at", "nb_contacts"]}
+        fields={[
+          "name",
+          "status",
+          "location",
+          "created_at",
+          "nb_contacts",
+          "last_outreach_at",
+        ]}
       />
       <DataImportButton resource="companies" />
       <ExportButton />

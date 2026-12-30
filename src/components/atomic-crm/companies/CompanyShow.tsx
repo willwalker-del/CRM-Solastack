@@ -44,6 +44,7 @@ import {
   ContextInfo,
   NextActionInfo,
 } from "./CompanyAside";
+import { CompanyOutreach } from "./CompanyOutreach";
 import { CompanyAvatar } from "./CompanyAvatar";
 import { CompanyContactsMobile } from "./CompanyContactsMobile";
 import { CompanyStatusSelector } from "./CompanyInputs";
@@ -90,6 +91,7 @@ const CompanyShowContentMobile = () => {
         </AsideSection>
         <CompanyInfo record={record} />
         <NextActionInfo record={record} />
+        <CompanyOutreach />
         <CompanyContactsMobile record={record} />
         <AddressInfo record={record} />
         <ContextInfo record={record} />

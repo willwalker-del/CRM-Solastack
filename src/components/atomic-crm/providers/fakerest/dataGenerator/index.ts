@@ -23,6 +23,7 @@ export default (): Db => {
   db.tasks = generateTasks(db);
   db.knowledge_base_files = generateKnowledgeBaseFiles(db);
   db.consultants = generateConsultants(db);
+  db.company_outreach = [];
   db.configuration = [
     {
       id: 1,
