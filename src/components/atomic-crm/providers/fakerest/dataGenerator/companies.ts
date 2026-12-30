@@ -56,6 +56,10 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       current_software: null,
       next_step: null,
       next_step_due_date: null,
+      last_outreach_at: null,
+      last_outreach_by: null,
+      last_outreach_method: null,
+      outreach: [],
     };
   });
 };
