@@ -32,6 +32,18 @@ import {
 import { getIsInitialized } from "./authProvider";
 import { searchDealCategories } from "./searchDealCategories";
 import { getSupabaseClient } from "./supabase";
+import {
+  companyNextActionColumnsExist,
+  hasNextActionFields,
+  mergeCompanyNextAction,
+  mergeCompanyNextActions,
+  pickNextAction,
+  saveCompanyNextAction,
+  stripNextActionFields,
+  type CompanyNextAction,
+} from "./companyNextActions";
+
+let pendingCompanyNextAction: CompanyNextAction | null = null;
 
 const getBaseDataProvider = () =>
   supabaseDataProvider({
@@ -99,9 +111,15 @@ const getDataProviderWithCustomMethods = () => {
           `${resource}_summary`,
           listParams,
         );
+        const records = data.map(
+          ({ status_rank: _, ...record }: any) => record,
+        );
         return {
           ...rest,
-          data: data.map(({ status_rank: _, ...record }: any) => record),
+          data:
+            resource === "companies"
+              ? await mergeCompanyNextActions(records)
+              : records,
         };
       }
       if (resource === "contacts") {
@@ -134,13 +152,26 @@ const getDataProviderWithCustomMethods = () => {
           params,
         );
         const { status_rank: _, ...record } = data;
-        return { data: record };
+        return {
+          data:
+            resource === "companies"
+              ? await mergeCompanyNextAction(record)
+              : record,
+        };
       }
       if (resource === "contacts") {
         return baseDataProvider.getOne("contacts_summary", params);
       }
 
       return baseDataProvider.getOne(resource, params);
+    },
+    async getMany(resource: string, params: any) {
+      const result = await baseDataProvider.getMany(resource, params);
+      if (resource !== "companies") return result;
+      return {
+        ...result,
+        data: await mergeCompanyNextActions(result.data),
+      };
     },
 
     async signUp({ email, password, first_name, last_name }: SignUpData) {
@@ -441,6 +472,17 @@ const lifeCycleCallbacks: ResourceCallbacks[] = [
       if (config) {
         config.lightModeLogo = await processConfigLogo(config.lightModeLogo);
         config.darkModeLogo = await processConfigLogo(config.darkModeLogo);
+        const { data: previous } = await getSupabaseClient()
+          .from("configuration")
+          .select("config")
+          .eq("id", 1)
+          .single();
+        if (
+          previous?.config?.companyNextActions &&
+          !config.companyNextActions
+        ) {
+          config.companyNextActions = previous.config.companyNextActions;
+        }
       }
       return params;
     },
@@ -509,17 +551,56 @@ const lifeCycleCallbacks: ResourceCallbacks[] = [
     },
     beforeCreate: async (params) => {
       const createParams = await processCompanyLogo(params);
+      const useColumns = await companyNextActionColumnsExist();
+      pendingCompanyNextAction = useColumns
+        ? null
+        : pickNextAction(createParams.data);
+      const data = useColumns
+        ? createParams.data
+        : stripNextActionFields(createParams.data);
 
       return {
         ...createParams,
         data: {
           created_at: new Date().toISOString(),
-          ...createParams.data,
+          ...data,
         },
       };
     },
+    afterCreate: async (result) => {
+      if (pendingCompanyNextAction && result.data?.id != null) {
+        await saveCompanyNextAction(result.data.id, pendingCompanyNextAction);
+        pendingCompanyNextAction = null;
+      }
+      return {
+        ...result,
+        data: await mergeCompanyNextAction(result.data),
+      };
+    },
     beforeUpdate: async (params) => {
-      return await processCompanyLogo(params);
+      const updateParams = await processCompanyLogo(params);
+      if (
+        (await companyNextActionColumnsExist()) ||
+        !hasNextActionFields(updateParams.data)
+      ) {
+        pendingCompanyNextAction = null;
+        return updateParams;
+      }
+      pendingCompanyNextAction = pickNextAction(updateParams.data);
+      return {
+        ...updateParams,
+        data: stripNextActionFields(updateParams.data),
+      };
+    },
+    afterUpdate: async (result) => {
+      if (pendingCompanyNextAction && result.data?.id != null) {
+        await saveCompanyNextAction(result.data.id, pendingCompanyNextAction);
+        pendingCompanyNextAction = null;
+      }
+      return {
+        ...result,
+        data: await mergeCompanyNextAction(result.data),
+      };
     },
   },
   {

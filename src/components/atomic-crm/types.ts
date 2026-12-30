@@ -74,6 +74,10 @@ export type Company = {
   context_links?: string[];
   nb_contacts?: number;
   nb_deals?: number;
+  primary_contact_id?: Identifier | null;
+  current_software?: string | null;
+  next_step?: string | null;
+  next_step_due_date?: string | null;
 } & Pick<RaRecord, "id">;
 
 export type Consultant = {

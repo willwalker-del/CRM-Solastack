@@ -5,6 +5,8 @@ import {
   useTranslate,
   useUpdate,
 } from "ra-core";
+import { AutocompleteInput } from "@/components/admin/autocomplete-input";
+import { DateInput } from "@/components/admin/date-input";
 import { ReferenceInput } from "@/components/admin/reference-input";
 import { TextInput } from "@/components/admin/text-input";
 import { SelectInput } from "@/components/admin/select-input";
@@ -18,6 +20,7 @@ import { isLinkedinUrl } from "../misc/isLinkedInUrl";
 import { isUrl } from "../misc/isUrl";
 import { StatusSelector } from "../notes/StatusSelector";
 import { useConfigurationContext } from "../root/ConfigurationContext";
+import { contactOptionText } from "../misc/ContactOption";
 import type { Company, Sale } from "../types";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
 import { sizes } from "./sizes";
@@ -31,6 +34,7 @@ export const CompanyInputs = () => {
       <div className={`flex gap-6 ${isMobile ? "flex-col" : "flex-row"}`}>
         <div className="flex flex-col gap-10 flex-1">
           <CompanyContactInputs />
+          <CompanyNextActionInputs />
           <CompanyContextInputs />
         </div>
         <Separator orientation={isMobile ? "horizontal" : "vertical"} />
@@ -85,6 +89,42 @@ const CompanyContactInputs = () => {
         validate={isLinkedinUrl}
       />
       <TextInput source="phone_number" helperText={false} />
+    </div>
+  );
+};
+
+const CompanyNextActionInputs = () => {
+  const translate = useTranslate();
+  const record = useRecordContext<Company>();
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h6 className="text-lg font-semibold">
+        {translate("resources.companies.field_categories.next_action", {
+          _: "Next action",
+        })}
+      </h6>
+      {record?.id ? (
+        <ReferenceInput
+          source="primary_contact_id"
+          reference="contacts"
+          filter={{ company_id: record.id }}
+        >
+          <AutocompleteInput
+            optionText={contactOptionText}
+            helperText={false}
+          />
+        </ReferenceInput>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          {translate("resources.companies.next_action.save_first", {
+            _: "Save the school first, then choose a primary contact.",
+          })}
+        </p>
+      )}
+      <TextInput source="current_software" helperText={false} />
+      <TextInput source="next_step" multiline helperText={false} />
+      <DateInput source="next_step_due_date" helperText={false} />
     </div>
   );
 };

@@ -5,9 +5,11 @@ import {
   useRecordContext,
   useTranslate,
 } from "ra-core";
+import { Link } from "react-router";
 import { EditButton } from "@/components/admin/edit-button";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { ShowButton } from "@/components/admin/show-button";
+import { ReferenceField } from "@/components/admin/reference-field";
 import { TextField } from "@/components/admin/text-field";
 import { UrlField } from "@/components/admin/url-field";
 import { SelectField } from "@/components/admin/select-field";
@@ -15,7 +17,7 @@ import { SelectField } from "@/components/admin/select-field";
 import { formatLocalizedDate } from "../misc/RelativeDate";
 import { AsideSection } from "../misc/AsideSection";
 import { useConfigurationContext } from "../root/ConfigurationContext";
-import type { Company } from "../types";
+import type { Company, Contact } from "../types";
 import { CompanyStatusSelector } from "./CompanyInputs";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
 import { sizes } from "./sizes";
@@ -48,6 +50,8 @@ export const CompanyAside = ({ link = "edit" }: CompanyAsideProps) => {
 
       <CompanyInfo record={record} />
 
+      <NextActionInfo record={record} />
+
       <AddressInfo record={record} />
 
       <ContextInfo record={record} />
@@ -63,6 +67,110 @@ export const CompanyAside = ({ link = "edit" }: CompanyAsideProps) => {
         </div>
       )}
     </div>
+  );
+};
+
+export const NextActionInfo = ({ record }: { record: Company }) => {
+  const translate = useTranslate();
+  const [locale = "en"] = useLocaleState();
+  const hasNextAction =
+    record.primary_contact_id ||
+    record.current_software ||
+    record.next_step ||
+    record.next_step_due_date;
+
+  return (
+    <AsideSection
+      title={translate("resources.companies.field_categories.next_action", {
+        _: "Next action",
+      })}
+    >
+      {hasNextAction ? (
+        <>
+          {record.primary_contact_id ? (
+            <div className="text-sm">
+              <span className="text-muted-foreground">
+                {translate("resources.companies.fields.primary_contact_id", {
+                  _: "Primary contact",
+                })}
+                :{" "}
+              </span>
+              <ReferenceField
+                source="primary_contact_id"
+                reference="contacts"
+                link={false}
+              >
+                <PrimaryContactLink />
+              </ReferenceField>
+            </div>
+          ) : null}
+          {record.current_software ? (
+            <p className="text-sm">
+              <span className="text-muted-foreground">
+                {translate("resources.companies.fields.current_software", {
+                  _: "Current software",
+                })}
+                :{" "}
+              </span>
+              {record.current_software}
+            </p>
+          ) : null}
+          {record.next_step ? (
+            <p className="text-sm">
+              <span className="text-muted-foreground">
+                {translate("resources.companies.fields.next_step", {
+                  _: "Next step",
+                })}
+                :{" "}
+              </span>
+              {record.next_step}
+            </p>
+          ) : null}
+          {record.next_step_due_date ? (
+            <p className="text-sm">
+              <span className="text-muted-foreground">
+                {translate("resources.companies.fields.next_step_due_date", {
+                  _: "Due",
+                })}
+                :{" "}
+              </span>
+              {formatDueDate(record.next_step_due_date, locale)}
+            </p>
+          ) : null}
+        </>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          {translate("resources.companies.next_action.empty", {
+            _: "No next action yet. Edit the school to add one.",
+          })}
+        </p>
+      )}
+    </AsideSection>
+  );
+};
+
+const formatDueDate = (date: string, locale: string) => {
+  const [year, month, day] = date.split("-").map(Number);
+  if (year && month && day) {
+    return new Intl.DateTimeFormat(locale, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }).format(new Date(year, month - 1, day));
+  }
+  return formatLocalizedDate(date, locale);
+};
+
+const PrimaryContactLink = () => {
+  const contact = useRecordContext<Contact>();
+  if (!contact) return null;
+  return (
+    <Link
+      to={`/contacts/${contact.id}/show`}
+      className="underline hover:no-underline"
+    >
+      {contact.first_name} {contact.last_name}
+    </Link>
   );
 };
 

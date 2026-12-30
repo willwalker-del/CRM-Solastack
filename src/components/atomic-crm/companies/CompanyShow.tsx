@@ -42,6 +42,7 @@ import {
   CompanyAside,
   CompanyInfo,
   ContextInfo,
+  NextActionInfo,
 } from "./CompanyAside";
 import { CompanyAvatar } from "./CompanyAvatar";
 import { CompanyContactsMobile } from "./CompanyContactsMobile";
@@ -88,6 +89,7 @@ const CompanyShowContentMobile = () => {
           <CompanyStatusSelector />
         </AsideSection>
         <CompanyInfo record={record} />
+        <NextActionInfo record={record} />
         <CompanyContactsMobile record={record} />
         <AddressInfo record={record} />
         <ContextInfo record={record} />

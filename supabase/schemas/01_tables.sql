@@ -44,7 +44,11 @@ create table public.companies (
     revenue text,
     tax_identifier text,
     logo jsonb,
-    status text
+    status text,
+    primary_contact_id bigint,
+    current_software text,
+    next_step text,
+    next_step_due_date date
 );
 
 create table public.contacts (

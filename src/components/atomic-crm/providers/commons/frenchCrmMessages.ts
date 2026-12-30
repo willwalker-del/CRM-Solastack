@@ -26,6 +26,10 @@ export const frenchCrmMessages = {
         description: "Description",
         context_links: "URLs de contexte",
         sales_id: "Responsable de compte",
+        primary_contact_id: "Contact principal",
+        current_software: "Logiciel actuel",
+        next_step: "Prochaine étape",
+        next_step_due_date: "Date d'échéance",
       },
       empty: {
         description: "Il semble que la liste de vos écoles soit vide.",
@@ -39,6 +43,12 @@ export const frenchCrmMessages = {
         additional_info: "Informations supplémentaires",
         address: "Adresse",
         context: "Contexte",
+        next_action: "Prochaine action",
+      },
+      next_action: {
+        empty: "Aucune prochaine action. Modifiez l'école pour en ajouter une.",
+        save_first:
+          "Enregistrez d'abord l'école, puis choisissez un contact principal.",
       },
       action: {
         create: "Créer une école",
@@ -551,6 +561,10 @@ export const frenchCrmMessages = {
       open_deals: "Affaires en cours",
       school_count: "%{smart_count} école |||| %{smart_count} écoles",
       school_pipeline: "Pipeline des écoles",
+      do_next: "À faire ensuite",
+      do_next_count: "%{smart_count} école |||| %{smart_count} écoles",
+      do_next_empty:
+        "Aucune école n'a encore de prochaine étape. Ouvrez une école, cliquez sur Modifier, et renseignez Prochaine action.",
       stepper: {
         install: "Installer Atomic CRM",
         progress: "%{step}/3 terminé",

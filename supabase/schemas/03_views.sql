@@ -112,7 +112,11 @@ select
         ) with ordinality as s(item, position)
         where s.item ->> 'value' = c.status
         limit 1
-    ) as status_rank
+    ) as status_rank,
+    c.primary_contact_id,
+    c.current_software,
+    c.next_step,
+    c.next_step_due_date
 from public.companies c
     left join public.deals d on c.id = d.company_id
     left join public.contacts co on c.id = co.company_id

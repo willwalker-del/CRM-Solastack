@@ -4,9 +4,9 @@ import { config } from "../root/config";
 import type { Contact, ContactNote } from "../types";
 import { DashboardActivityLog } from "./DashboardActivityLog";
 import { DashboardStepper } from "./DashboardStepper";
+import { DoNextList } from "./DoNextList";
 import { HotContacts } from "./HotContacts";
 import { SchoolPipeline } from "./SchoolPipeline";
-import { TasksList } from "./TasksList";
 import { Welcome } from "./Welcome";
 
 export const Dashboard = () => {
@@ -53,7 +53,7 @@ export const Dashboard = () => {
       </div>
 
       <div className="md:col-span-3">
-        <TasksList />
+        <DoNextList />
       </div>
     </div>
   );

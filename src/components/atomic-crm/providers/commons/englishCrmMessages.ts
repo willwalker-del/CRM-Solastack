@@ -24,6 +24,10 @@ export const englishCrmMessages = {
         description: "Description",
         context_links: "Context links",
         sales_id: "Account manager",
+        primary_contact_id: "Primary contact",
+        current_software: "Current software",
+        next_step: "Next step",
+        next_step_due_date: "Due date",
       },
       empty: {
         description: "It seems your school list is empty.",
@@ -37,6 +41,11 @@ export const englishCrmMessages = {
         additional_info: "Additional information",
         address: "Address",
         context: "Context",
+        next_action: "Next action",
+      },
+      next_action: {
+        empty: "No next action yet. Edit the school to add one.",
+        save_first: "Save the school first, then choose a primary contact.",
       },
       action: {
         create: "Create School",
@@ -544,6 +553,10 @@ export const englishCrmMessages = {
       open_deals: "Open deals",
       school_count: "%{smart_count} school |||| %{smart_count} schools",
       school_pipeline: "School Pipeline",
+      do_next: "Do next",
+      do_next_count: "%{smart_count} school |||| %{smart_count} schools",
+      do_next_empty:
+        "No school has a next step yet. Open a school, click Edit school, and fill in Next action.",
       stepper: {
         install: "Install Atomic CRM",
         progress: "%{step}/3 done",

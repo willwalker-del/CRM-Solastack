@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Contact, ContactNote } from "../types";
 import { DashboardActivityLog } from "./DashboardActivityLog";
 import { DashboardStepper } from "./DashboardStepper";
+import { DoNextList } from "./DoNextList";
 import { Welcome } from "./Welcome";
 import MobileHeader from "../layout/MobileHeader";
 import { MobileContent } from "../layout/MobileContent";
@@ -84,6 +85,7 @@ export const MobileDashboard = () => {
     <Wrapper>
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-1">
         {config.isDemo ? <Welcome /> : null}
+        <DoNextList />
         <DashboardActivityLog />
       </div>
     </Wrapper>
