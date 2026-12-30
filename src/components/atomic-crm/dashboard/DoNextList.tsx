@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { Card } from "@/components/ui/card";
 
 import type { Company, Contact } from "../types";
+import { AddDoNext } from "./AddDoNext";
 
 const formatDueDate = (date: string, locale: string) => {
   const [year, month, day] = date.split("-").map(Number);
@@ -60,19 +61,20 @@ export const DoNextList = () => {
           {translate("crm.dashboard.do_next", { _: "Do next" })}
         </h2>
         {isPending ? null : (
-          <span className="text-sm text-muted-foreground tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums mr-1">
             {translate("crm.dashboard.do_next_count", {
               smart_count: queued.length,
               _: "%{smart_count} school |||| %{smart_count} schools",
             })}
           </span>
         )}
+        <AddDoNext />
       </div>
       <Card className="gap-0 p-4">
         {queued.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             {translate("crm.dashboard.do_next_empty", {
-              _: "No school has a next step yet. Open a school, click Edit school, and fill in Next action.",
+              _: "No school has a next step yet. Click + to add one.",
             })}
           </p>
         ) : (

@@ -816,6 +816,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/dashboard/AddDoNext.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/contacts/useRecentContacts.ts",
           "type": "registry:component"
         },

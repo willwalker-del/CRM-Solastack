@@ -564,7 +564,14 @@ export const frenchCrmMessages = {
       do_next: "À faire ensuite",
       do_next_count: "%{smart_count} école |||| %{smart_count} écoles",
       do_next_empty:
-        "Aucune école n'a encore de prochaine étape. Ouvrez une école, cliquez sur Modifier, et renseignez Prochaine action.",
+        "Aucune école n'a encore de prochaine étape. Cliquez sur + pour en ajouter une.",
+      do_next_create: "Ajouter une action",
+      do_next_created: "Action enregistrée",
+      do_next_create_error: "Impossible d'enregistrer l'action",
+      do_next_pick_school:
+        "Choisissez une école pour définir sa prochaine action.",
+      do_next_replace:
+        "Cette école a déjà une prochaine étape. L'enregistrement la remplacera.",
       stepper: {
         install: "Installer Atomic CRM",
         progress: "%{step}/3 terminé",

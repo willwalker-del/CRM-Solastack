@@ -555,8 +555,13 @@ export const englishCrmMessages = {
       school_pipeline: "School Pipeline",
       do_next: "Do next",
       do_next_count: "%{smart_count} school |||| %{smart_count} schools",
-      do_next_empty:
-        "No school has a next step yet. Open a school, click Edit school, and fill in Next action.",
+      do_next_empty: "No school has a next step yet. Click + to add one.",
+      do_next_create: "Add a Do next item",
+      do_next_created: "Do next item saved",
+      do_next_create_error: "Could not save the Do next item",
+      do_next_pick_school: "Choose a school to set its next action.",
+      do_next_replace:
+        "This school already has a next step. Saving will replace it.",
       stepper: {
         install: "Install Atomic CRM",
         progress: "%{step}/3 done",
